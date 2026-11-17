@@ -24,7 +24,7 @@ export const routes: Routes = [
     component: Catalog
   },
   {
-    path: 'entrar',
+    path: 'identificacion',
     component: Login
   },
   {
