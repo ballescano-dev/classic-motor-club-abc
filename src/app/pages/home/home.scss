@@ -1,1 +1,10 @@
 @use './../../../styles/variables' as *;
+
+div#front-container {
+  width: 100%;
+  min-height: 500px;
+  background-image: url('/img/old_cars.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
