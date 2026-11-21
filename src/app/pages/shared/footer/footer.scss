@@ -1,0 +1,18 @@
+@use './../../../../styles/variables' as *;
+
+:host {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+#footer-info,
+#footer-links {
+  width: 50%;
+}
+
+#footer-links nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: $gutter-lg;
+}

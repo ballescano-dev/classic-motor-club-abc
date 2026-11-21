@@ -13,10 +13,12 @@ html {
 }
 
 body {
-  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   margin: 0;
-  background: var(--parchment);
-  color: var(--on-surface);
+  background-color: $parchment;
+  color: $on-surface-light;
   font-family: $font-ui;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;

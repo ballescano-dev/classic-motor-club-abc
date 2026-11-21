@@ -2,8 +2,9 @@ import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { NotFound } from './pages/not-found/not-found';
 import { Itinerary } from './pages/itinerary/itinerary';
-import { Login } from './pages/login/login';
 import { Catalog } from './pages/catalog/catalog';
+import { Registration } from './pages/registration/registration';
+import { StyleGuide } from './pages/style-guide/style-guide';
 
 export const routes: Routes = [
   {
@@ -24,8 +25,12 @@ export const routes: Routes = [
     component: Catalog
   },
   {
-    path: 'identificacion',
-    component: Login
+    path: 'inscripcion',
+    component: Registration
+  },
+  {
+    path: 'guia-estilo',
+    component: StyleGuide
   },
   {
     path: '**',

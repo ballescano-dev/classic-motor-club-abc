@@ -1,61 +1,27 @@
-header {
-  padding: 10px;
-  margin: 2px;
-  border-bottom: 1px solid black;
+@use './../../../../styles/variables' as *;
+// @use './../../../../styles/mixins';
+
+:host {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  width: 100%;
+  height: 100%;
 }
 
-header a {
-  padding: 10px;
-  font-weight: bold;
-  text-transform: uppercase;
-  text-align: center;
-  transition: 0.3s;
-}
-
-header a:hover {
-  transform: scale(1.15);
-}
-
-// header > img {}
-
-header > nav {
+div#logo-container {
   display: flex;
   align-items: center;
-  justify-content: space-around;
-  width: 60%;
-  gap: 10px;
+  width: 25%;
 }
 
-header > nav > a {
-  width: 30dvw;
-  height: 50%;
-  text-decoration: none;
-  color: black;
-  background-color: lightgreen;
-  border-radius: 10px;
-}
-
-header > nav > a.active {
-  background-color: green;
-  color: white;
-}
-
-header > div#login {
-  width: 20%;
+nav {
   display: flex;
-  justify-content: end;
-  gap: 10px;
+  flex: 1;
+  justify-content: center;
+  gap: $gutter-lg;
 }
 
-header > div#login > a {
-  width: 10dvw;
-  text-decoration: none;
-  color: black;
-  text-align: center;
-  border-radius: 10px;
-  border: 1px solid black;
-  background-color: lightgrey;
+div#registration-container {
+  width: 25%;
+  text-align: right;
 }

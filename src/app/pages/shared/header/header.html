@@ -1,11 +1,17 @@
-<header>
-  <img src="" alt="logo">
-  <nav>
-    <a routerLink="/inicio" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Inicio</a>
-    <a routerLink="/catalogo-vehiculos" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Catálogo de vehículos</a>
-    <a routerLink="/itinerario" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Itinerario de la feria</a>
-  </nav>
-  <div id="login">
-    <a routerLink="/identificacion">Identificarme</a>
+<div id="logo-container">
+  <img src="./" alt="logo">
+  <div id="logo-text">
+    <p>Classic Motor Club</p>
+    <small>I EDICIÓN</small>
   </div>
-</header>
+</div>
+<nav>
+  <a routerLink="/inicio" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Inicio</a>
+  <a routerLink="/catalogo-vehiculos" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Catálogo de vehículos</a>
+  <a routerLink="/itinerario" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Itinerario</a>
+  <a routerLink="/inscripcion" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Inscripción</a>
+  <a routerLink="/guia-estilo" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Guía de estilo</a>
+</nav>
+<div id="registration-container">
+  <a routerLink="/inscripcion">Inscribir coche</a>
+</div>

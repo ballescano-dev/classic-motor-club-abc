@@ -54,6 +54,7 @@
   --radius-lg: #{$radius-lg};
   --radius-xl: #{$radius-xl};
   --radius-full: #{$radius-full};
+  --header-height: {$header-height};
 }
 
 [data-theme='dark'] {
@@ -94,4 +95,5 @@
   --inverse-primary: #{$inverse-primary-dark};
   background: var(--background);
   color: var(--on-background);
+  --header-height: {$header-height};
 }
