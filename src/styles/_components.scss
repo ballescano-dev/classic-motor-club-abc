@@ -1,0 +1,113 @@
+@use './mixins';
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-height: 24px;
+  padding: 4px 8px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-full);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge--numeric {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-family: 'Red Hat Mono', monospace;
+}
+
+.badge--dot::before {
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+}
+
+.button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+  @include mixins.transition-state;
+}
+
+.button--primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.button--primary:hover {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.button--icon {
+  width: 40px;
+  padding: 8px;
+}
+
+.card {
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  background: var(--surface-container-lowest);
+  color: var(--on-surface);
+}
+
+.card--elevated {
+  border-color: var(--outline-variant);
+}
+
+.card--action,
+.card--interactive {
+  cursor: pointer;
+  @include mixins.transition-state;
+}
+
+.card--action:hover,
+.card--interactive:hover {
+  border-color: var(--outline);
+  background: var(--surface-container-low);
+}
+
+.input-field {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  background: var(--surface-container-lowest);
+  color: var(--on-surface);
+  @include mixins.transition-state;
+}
+
+.input-field::placeholder {
+  color: var(--on-surface-variant);
+}
+
+.input-field:hover {
+  border-color: var(--on-surface);
+}
+
+.input-field:focus {
+  border-color: var(--primary);
+  outline: 1px solid var(--primary);
+  outline-offset: 0;
+}
