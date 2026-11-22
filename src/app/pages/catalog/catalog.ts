@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { VehiclesService } from '../../services/vehicles-service';
 
 @Component({
   imports: [],
@@ -6,4 +7,7 @@ import { Component } from '@angular/core';
   styleUrl: './catalog.scss',
   templateUrl: './catalog.html',
 })
-export class Catalog {}
+export class Catalog {
+  private service = inject(VehiclesService);
+  vehicles = this.service.getAllVehicles();
+}
