@@ -17,24 +17,43 @@ nav {
   display: flex;
   flex: 1;
   justify-content: center;
-  gap: $gutter-lg;
+  gap: 2rem;
 }
 
 nav > a {
   text-decoration: none;
   color: $inverse-surface-light;
   font-weight: bold;
+  padding: 0.5rem;
+  border-radius: 10px;
+  transition: 0.3s;
 }
 
 nav > a:hover {
-  color: $on-surface-light;
+  text-decoration: underline;
 }
 
 nav > a.active {
-  border-bottom: 2px solid $primary-light;
+  color: $on-surface-light;
+  background-color: $on-primary-container-light;
+  color: $surface-light;
 }
 
 div#registration-container {
   width: 25%;
   text-align: right;
+}
+
+div#registration-container > a {
+  text-decoration: none;
+  font-weight: bold;
+  background-color: $primary-container-light;
+  color: $surface-light;
+  padding: 1rem;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+div#registration-container > a:hover {
+  background-color: $on-primary-container-light;
 }
