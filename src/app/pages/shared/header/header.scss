@@ -1,5 +1,4 @@
-@use './../../../../styles/variables' as *;
-// @use './../../../../styles/mixins';
+@use './../../../../variables' as *;
 
 :host {
   display: flex;
@@ -19,6 +18,20 @@ nav {
   flex: 1;
   justify-content: center;
   gap: $gutter-lg;
+}
+
+nav > a {
+  text-decoration: none;
+  color: $inverse-surface-light;
+  font-weight: bold;
+}
+
+nav > a:hover {
+  color: $on-surface-light;
+}
+
+nav > a.active {
+  border-bottom: 2px solid $primary-light;
 }
 
 div#registration-container {

@@ -1,6 +1,26 @@
-@use './styles/variables' as *;
-@use './styles/mixins';
-@use './styles/base';
-@use './styles/typography';
-@use './styles/components';
-@use './styles/themes';
+@use './variables' as *;
+
+::selection {
+  background-color: $primary-light;
+  color: $on-primary-light;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background-color: $parchment;
+  color: $on-surface-light;
+  font-family: $font-ui;
+}

@@ -1,10 +1,62 @@
-@use './../../../styles/variables' as *;
+@use './../../../variables' as *;
 
-div#front-container {
+section#front-container {
   width: 100%;
-  min-height: 500px;
-  background-image: url('/img/old_cars.webp');
+  height: 600px;
+  background-image: linear-gradient(to right, $primary-container-light 0%, transparent 150%), url('/img/old_cars.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  color: $on-primary-light;
+  display: flex;
+  align-items: center;
+}
+
+#front-container > div {
+  width: 50%;
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1rem 1rem 1rem 5rem;
+  gap: 1.5rem;
+}
+
+#front-container span {
+  font-family: $font-mono;
+  text-transform: uppercase;
+  background-color: $tertiary-light;
+  width: fit-content;
+  padding: 0.5rem;
+  border-radius: 10px;
+}
+
+#front-container h1 {
+  font-family: $font-editorial;
+}
+
+#front-container > div div {
+  margin-top: 1rem;
+}
+
+#front-container > div div a {
+  margin-right: 1rem;
+  padding:0.71rem 2rem;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+#front-container > div div > a:first-child {
+  color: $on-primary-light;
+  background-color: $on-secondary-container-light;
+}
+
+#front-container > div div > a:last-child {
+  color: $on-surface-light;
+  background-color: $background-light;
+}
+
+#front-container > div div > a:hover {
+  filter: brightness(0.85);
 }
