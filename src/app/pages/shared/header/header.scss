@@ -38,22 +38,3 @@ nav > a.active {
   background-color: $on-primary-container-light;
   color: $surface-light;
 }
-
-div#registration-container {
-  width: 25%;
-  text-align: right;
-}
-
-div#registration-container > a {
-  text-decoration: none;
-  font-weight: bold;
-  background-color: $primary-container-light;
-  color: $surface-light;
-  padding: 1rem;
-  border-radius: 20px;
-  transition: 0.3s;
-}
-
-div#registration-container > a:hover {
-  background-color: $on-primary-container-light;
-}

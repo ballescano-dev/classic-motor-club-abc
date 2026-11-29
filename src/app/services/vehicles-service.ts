@@ -198,14 +198,8 @@ export class VehiclesService {
   );
   readonly vehicles = this._vehicles.asReadonly();
 
-  getAllVehicles(filters?:Vehicle):Vehicle[] {
-    return this._vehicles().filter(vehicle =>
-      vehicle.category === filters?.category ||
-      vehicle.brand === filters?.brand ||
-      vehicle.cc === filters?.cc ||
-      vehicle.cv === filters?.cv ||
-      vehicle.year === filters?.year
-    );
+  getAllVehicles():Vehicle[] {
+    return this._vehicles();
   }
 
   getVehicleById(id:number):Vehicle|undefined {
