@@ -9,5 +9,5 @@ import { VehiclesService } from '../../services/vehicles-service';
 })
 export class Catalog {
   private service = inject(VehiclesService);
-  vehicles = this.service.getAllVehicles();
+  vehicles = this.service.getAllVehicles(1950);
 }
