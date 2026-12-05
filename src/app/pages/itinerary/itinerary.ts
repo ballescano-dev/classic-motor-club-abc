@@ -3,6 +3,13 @@ import * as leaflet from 'leaflet';
 import 'leaflet-routing-machine';
 
 
+export interface RouteStop {
+  placeName:string;
+  description:string;
+  lat:number;
+  lng:number;
+}
+
 @Component({
   imports: [],
   selector: 'app-itinerary',
@@ -11,6 +18,98 @@ import 'leaflet-routing-machine';
 })
 export class Itinerary implements AfterViewInit, OnDestroy {
   private map!:leaflet.Map;
+  private routeStops:RouteStop[] = [
+    {
+      placeName: 'Aeropuerto Juan Pablo II',
+      description: 'Punto de encuentro',
+      lat: 37.74993366595004,
+      lng: -25.710230084559054
+    },
+    {
+      placeName: 'Sete Cidades',
+      description: 'Primera parada para observar las mejores vistas de la isla',
+      lat: 37.84023936814795,
+      lng: -25.795035627500287
+    },
+    {
+      placeName: 'Capelas',
+      description: '',
+      lat: 37.83985829152324,
+      lng: -25.671518139548894
+    },
+    {
+      placeName: 'Fábrica de té "Chá Gorreana"',
+      description: 'Breve parada para tomar té',
+      lat: 37.81973294646582,
+      lng: -25.401895290721654
+    },
+    {
+      placeName: 'Parque Natural Ribeira dos Caldeiroes',
+      description: 'Descanso de 30 minutos',
+      lat: 37.84326706312547,
+      lng: -25.26735007034821
+    },
+    {
+      placeName: 'Mirador Boca da Ribera',
+      description: 'Inicio del recorrido por la costa este de la isla y sus preciosos miradores',
+      lat: 37.842500691339076,
+      lng: -25.15081166320067
+    },
+    {
+      placeName: 'Mirador Ponta do Arnel',
+      description: '',
+      lat: 37.825230571624765,
+      lng: -25.13709012692034
+    },
+    {
+      placeName: 'Mirador Pôr-do-Sol',
+      description: 'Fin del recorrido por la costa este de San Miguel',
+      lat: 37.753979715295706,
+      lng: -25.21882913999899
+    },
+    {
+      placeName: 'Furnas',
+      description: 'Parada para relajarse con aguas termales y comer el Cozido das Furnas',
+      lat: 37.77264286151831,
+      lng: -25.31587124144944
+    },
+    {
+      placeName: 'Lago de Furnas',
+      description: 'Charla sobre el recorrido que ya hemos hecho frente al lago',
+      lat: 37.75823060450568,
+      lng: -25.32480585676628
+    },
+    {
+      placeName: 'Vila Franca do Campo',
+      description: 'Observar el santuario',
+      lat: 37.73115999829296,
+      lng: -25.43999091750174
+    },
+    {
+      placeName: 'Lago de Fuego',
+      description: 'Subimos a ver el último mirador (Mirador del Pico de la Barrosa)',
+      lat: 37.763427136567174,
+      lng: -25.491344920688682
+    },
+    {
+      placeName: 'Cascada Salto do Cabrito',
+      description: 'Último descanso antes de la cena',
+      lat: 37.796904714002125,
+      lng: -25.49529636151468
+    },
+    {
+      placeName: 'Restaurante Asociación Agrícola',
+      description: 'Parada para cenar',
+      lat: 37.809008821083864,
+      lng: -25.56525738135492
+    },
+    {
+      placeName: 'Fuerte de San Blas',
+      description: 'Fin de la ruta',
+      lat: 37.73644887958656,
+      lng: -25.672818600602486
+    }
+  ];
 
   ngAfterViewInit(): void {
     this.initMap();
@@ -25,22 +124,7 @@ export class Itinerary implements AfterViewInit, OnDestroy {
 
     // calcular y dibujar la ruta
     leaflet.Routing.control({
-      waypoints: [
-        leaflet.latLng(37.74993366595004, -25.710230084559054),
-        leaflet.latLng(37.84023936814795, -25.795035627500287),
-        leaflet.latLng(37.83985829152324, -25.671518139548894),
-        leaflet.latLng(37.81973294646582, -25.401895290721654),
-        leaflet.latLng(37.84326706312547, -25.26735007034821),
-        leaflet.latLng(37.842500691339076, -25.15081166320067),
-        leaflet.latLng(37.825230571624765, -25.13709012692034),
-        leaflet.latLng(37.753979715295706, -25.21882913999899),
-        leaflet.latLng(37.77264286151831, -25.31587124144944),
-        leaflet.latLng(37.75823060450568, -25.32480585676628),
-        leaflet.latLng(37.73115999829296, -25.43999091750174),
-        leaflet.latLng(37.763427136567174, -25.491344920688682),
-        leaflet.latLng(37.797429010976145, -25.494484789943968),
-        leaflet.latLng(37.73644887958656, -25.672818600602486)
-      ],
+      waypoints: this.routeStops.map(stop => leaflet.latLng(stop.lat, stop.lng)),
       routeWhileDragging: true,
       lineOptions: {
         styles: [
