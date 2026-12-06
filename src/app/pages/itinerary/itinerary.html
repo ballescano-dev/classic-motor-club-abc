@@ -3,7 +3,7 @@
   <div id="route-stops">
     <h3>Recorrido por paradas</h3>
     <ul>
-      @for (route of routeStops; track $index) {
+      @for (route of routeStops(); track $index) {
         <li>
           <p>{{route.placeName}}</p>
           <p>{{route.description}}</p>
