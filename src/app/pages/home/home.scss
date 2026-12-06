@@ -1,6 +1,7 @@
 @use './../../../variables' as *;
 
 section#front-container {
+  padding: 0;
   width: 100%;
   height: 600px;
   background-image: linear-gradient(to right, $primary-container-light 0%, transparent 150%), url('/img/old_cars.webp');

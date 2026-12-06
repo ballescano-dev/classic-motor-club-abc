@@ -15,8 +15,12 @@ header {
 }
 
 main {
-  padding-top: $header-height;
+  padding: calc($header-height + 20px) 2rem 2rem 2rem;
   flex: 1;
+}
+
+main:has(app-home) {
+  padding: $header-height 0 0 0;
 }
 
 footer {
