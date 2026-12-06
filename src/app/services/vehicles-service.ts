@@ -213,4 +213,17 @@ export class VehiclesService {
   getVehicleById(id:number):Vehicle|undefined {
     return this._vehicles().find(vehicle => vehicle.id === id);
   }
+
+  getAllCategories():string[] {
+    let list:string[] = [];
+    let cont = 0;
+    for (const vehicle of this._vehicles()) {
+      cont = 0;
+      for (const category of list) {
+        if (category.toLowerCase() != vehicle.category.toLowerCase()) cont++;
+      }
+      if (cont === list.length) list.push(vehicle.category);
+    }
+    return list;
+  }
 }

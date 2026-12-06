@@ -1,0 +1,70 @@
+@use './../../../variables' as *;
+
+section {
+  padding: 1rem;
+
+  > form {
+    margin-top: 3rem;
+    padding: 1rem;
+    border: 1px solid black;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 1fr 30px;
+    gap: 20px;
+
+    label:has(+ :required)::after {
+      content: ' *';
+      color: red;
+    }
+
+    > input[type='submit'] {
+      grid-row: 2;
+      grid-column: span 2;
+      cursor: pointer;
+    }
+  }
+}
+
+section > form > fieldset {
+  padding: 0.2rem 1rem;
+
+  legend {
+    text-transform: uppercase;
+    font-weight: bold;
+    margin: 0 auto;
+  }
+}
+
+section > form div.input-group {
+  margin: 0.7rem 0;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  grid-template-rows: 25px;
+  align-items: center;
+
+  .number-control {
+    display: flex;
+    gap: 5px;
+
+    input {
+      min-width: 25%;
+      width: 100%;
+      text-align: center;
+    }
+
+    button {
+      padding: 0.25rem;
+      width: 50px;
+    }
+  }
+
+  input, > select, option {
+    padding: 0.3rem;
+    font-family: $font-mono;
+  }
+
+  option:checked {
+    background-color: $on-primary-container-light;
+    color: $surface-light;
+  }
+}

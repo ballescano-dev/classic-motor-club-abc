@@ -1,1 +1,65 @@
-<p>registration works!</p>
+<section>
+  <h2>¡Inscribe tu vehículo para participar en la salida!</h2>
+  <p>Mira <a routerLink="/catalogo-vehiculos">aquí</a> todos los que ya se han apuntado.</p>
+  <form (ngSubmit)=submitForm() action="" method="post">
+    <fieldset id="driver-info">
+      <legend>Datos del conductor</legend>
+      <div id="firstname-group" class="input-group">
+        <label for="firstname">Nombre del participante</label>
+        <input type="text" name="firstname" id="firstname" required>
+      </div>
+      <div id="firstlastname-group" class="input-group">
+        <label for="firstlastname">Primer apellido del participante</label>
+        <input type="text" name="firstlastname" id="firstlastname" required>
+      </div>
+      <div id="secondlastname-group" class="input-group">
+        <label for="secondlastname">Segundo apellido del participante</label>
+        <input type="text" name="secondlastname" id="secondlastname">
+      </div>
+    </fieldset>
+    <fieldset id="vehicle-info">
+      <legend>Datos del vehículo</legend>
+      <div id="vehiclebrand-group" class="input-group">
+        <label for="vehiclebrand">Marca del vehículo</label>
+        <input type="text" name="vehiclebrand" id="vehiclebrand" placeholder="{{vehicleExample.brand}}" required>
+      </div>
+      <div id="vehiclename-group" class="input-group">
+        <label for="vehiclename">Nombre del vehículo</label>
+        <input type="text" name="vehiclename" id="vehiclename" placeholder="{{vehicleExample.name}}" required>
+      </div>
+      <div id="vehicleyear-group" class="input-group">
+        <label for="vehicleyear">Año de fabricación del vehículo</label>
+        <div class="number-control">
+          <button type="button" (click)="removeNumber(vehicleyear)">-</button>
+          <input type="number" name="vehicleyear" #vehicleyear placeholder="{{vehicleExample.year}}" min="1900" max="2000" required>
+          <button type="button" (click)="addNumber(vehicleyear)">+</button>
+        </div>
+      </div>
+      <div id="vehiclecategory-group" class="input-group">
+        <label for="vehiclecategory">Categoría del vehículo</label>
+        <select name="vehiclecategory" id="vehiclecategory" required>
+          @for (category of list; track $index) {
+            <option value="{{category}}">{{category}}</option>
+          }
+        </select>
+      </div>
+      <div id="vehiclecc-group" class="input-group">
+        <label for="vehiclecc">CC del vehículo</label>
+        <div class="number-control">
+          <button type="button" (click)="removeNumber(vehiclecc)">-</button>
+          <input type="number" name="vehiclecc" #vehiclecc placeholder="{{vehicleExample.cc}}" min="1900" max="2000" required>
+          <button type="button" (click)="addNumber(vehiclecc)">+</button>
+        </div>
+      </div>
+      <div id="vehiclecv-group" class="input-group">
+        <label for="vehiclecv">CV del vehículo</label>
+        <div class="number-control">
+          <button type="button" (click)="removeNumber(vehiclecv)">-</button>
+          <input type="number" name="vehiclecv" #vehiclecv placeholder="{{vehicleExample.cv}}" min="1900" max="2000" required>
+          <button type="button" (click)="addNumber(vehiclecv)">+</button>
+        </div>
+      </div>
+    </fieldset>
+    <input type="submit" value="Inscribir">
+  </form>
+</section>
