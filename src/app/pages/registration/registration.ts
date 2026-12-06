@@ -24,6 +24,6 @@ export class Registration {
 
   removeNumber(number:HTMLInputElement) {
     if (isNaN(number.valueAsNumber)) number.valueAsNumber = 0;
-    number.valueAsNumber = number.valueAsNumber <= 0 ? 0 : -1;
+    number.valueAsNumber = number.valueAsNumber <= 0 ? 0 : number.valueAsNumber-1;
   }
 }
