@@ -18,11 +18,12 @@ export class Registration {
   }
 
   addNumber(number:HTMLInputElement) {
+    if (isNaN(number.valueAsNumber)) number.valueAsNumber = 0;
     number.valueAsNumber += 1;
   }
 
   removeNumber(number:HTMLInputElement) {
-    number.valueAsNumber -= 1;
-
+    if (isNaN(number.valueAsNumber)) number.valueAsNumber = 0;
+    number.valueAsNumber = number.valueAsNumber <= 0 ? 0 : -1;
   }
 }
