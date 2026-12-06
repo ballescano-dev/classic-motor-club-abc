@@ -52,6 +52,12 @@ section > form div.input-group {
       text-align: center;
     }
 
+    input[type='number']::-webkit-outer-spin-button,
+    input[type='number']::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
     button {
       padding: 0.25rem;
       width: 50px;
