@@ -16,3 +16,16 @@
   justify-content: flex-end;
   gap: $gutter-lg;
 }
+
+nav > a {
+  text-decoration: none;
+  color: $inverse-surface-light;
+  font-weight: bold;
+  padding: 0.5rem;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+nav > a:hover {
+  text-decoration: underline;
+}
