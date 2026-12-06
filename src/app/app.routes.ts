@@ -1,11 +1,16 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { NotFound } from './pages/not-found/not-found';
-import { vehiclesResolver } from './resolvers/vehicles-resolver';
+import { dynamicTitle, vehiclesResolver } from './resolvers/vehicles-resolver';
+
+const formatTitle = (component:string):string => {
+  return `${component.slice(0,1).toUpperCase()}${component.slice(1)} | Classic Motor Club`;
+}
 
 export const routes: Routes = [
   {
     path: '',
+    title: formatTitle('inicio'),
     component: Home
   },
   {
@@ -15,27 +20,33 @@ export const routes: Routes = [
   },
   {
     path: 'itinerario',
+    title: formatTitle('itinerario'),
     loadComponent: () => import('./pages/itinerary/itinerary').then((m) => m.Itinerary)
   },
   {
     path: 'catalogo-vehiculos',
+    title: formatTitle('catálogo de vehículos'),
     loadComponent: () => import('./pages/catalog/catalog').then((m) => m.Catalog)
   },
   {
     path: 'catalogo-vehiculos/:id',
+    title: dynamicTitle,
     resolve: {vehicle: vehiclesResolver},
     loadComponent: () => import('./pages/detail/detail').then((m) => m.Detail)
   },
   {
     path: 'inscripcion',
+    title: formatTitle('inscripción'),
     loadComponent: () => import('./pages/registration/registration').then((m) => m.Registration)
   },
   {
     path: 'guia-estilo',
+    title: formatTitle('guía de estilos'),
     loadComponent: () => import('./pages/style-guide/style-guide').then((m) => m.StyleGuide)
   },
   {
     path: '**',
+    title: formatTitle('página no encontrada'),
     component: NotFound
   }
 ];

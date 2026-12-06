@@ -9,3 +9,10 @@ export const vehiclesResolver: ResolveFn<Vehicle|RedirectFunction> = (route) => 
   const vehicle = service.getVehicleById(vehicleId);
   return vehicle ?? new RedirectCommand(router.parseUrl('/catalogo-vehiculos'));
 };
+
+export const dynamicTitle:ResolveFn<string> = (route) => {
+  const service = inject(VehiclesService);
+  const vehicleId = Number(route.paramMap.get('id'));
+  const vehicle = service.getVehicleById(vehicleId);
+  return vehicle ? `${vehicle.name} ${vehicle.brand} | Classic Motor Club` : 'Catálogo de vehículos | Classic Motor Club';
+};
