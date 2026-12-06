@@ -1,10 +1,6 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { NotFound } from './pages/not-found/not-found';
-import { Itinerary } from './pages/itinerary/itinerary';
-import { Catalog } from './pages/catalog/catalog';
-import { Registration } from './pages/registration/registration';
-import { StyleGuide } from './pages/style-guide/style-guide';
 
 export const routes: Routes = [
   {
@@ -18,19 +14,19 @@ export const routes: Routes = [
   },
   {
     path: 'itinerario',
-    component: Itinerary
+    loadComponent: () => import('./pages/itinerary/itinerary').then((m) => m.Itinerary)
   },
   {
     path: 'catalogo-vehiculos',
-    component: Catalog
+    loadComponent: () => import('./pages/catalog/catalog').then((m) => m.Catalog)
   },
   {
     path: 'inscripcion',
-    component: Registration
+    loadComponent: () => import('./pages/registration/registration').then((m) => m.Registration)
   },
   {
     path: 'guia-estilo',
-    component: StyleGuide
+    loadComponent: () => import('./pages/style-guide/style-guide').then((m) => m.StyleGuide)
   },
   {
     path: '**',
