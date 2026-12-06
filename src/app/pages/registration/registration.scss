@@ -14,7 +14,6 @@ section {
 
     div.input-group:has(:required) > label::after {
       content: ' *';
-      color: red;
     }
 
     > input[type='submit'] {
