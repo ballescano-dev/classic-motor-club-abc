@@ -1,5 +1,32 @@
+@use './../../../variables' as *;
+
 div#map {
   width: 100%;
   height: 50dvh;
   margin: 1rem auto;
+}
+
+div#route-stops > div {
+  margin-top: 1rem;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(8, 60px);
+
+  > article {
+    padding: 1rem;
+    background-color: chartreuse;
+    display: flex;
+    align-items: center;
+
+    > span {
+      font-family: $font-mono;
+      padding-right: 1rem;
+      border-right: 1px dashed black;
+    }
+
+    > div {
+      padding-left: 1rem;
+    }
+  }
 }

@@ -1,16 +1,18 @@
+<h2>Recorrido</h2>
 <section>
-  <h3>Recorrido</h3>
-  <div id="map">
-  </div>
+  <div id="map"></div>
   <div id="route-stops">
-    <h3>Recorrido por paradas</h3>
-    <ul>
+    <h3>Paradas</h3>
+    <div>
       @for (route of routeStops(); track $index) {
-        <li>
-          <p>{{route.placeName}}</p>
-          <p>{{route.description}}</p>
-        </li>
+        <article>
+          <span>{{$index+1}}.ª</span>
+          <div>
+            <h4>{{route.placeName}}</h4>
+            <p>{{route.description}}</p>
+          </div>
+        </article>
       }
-    </ul>
+    </div>
   </div>
 </section>
