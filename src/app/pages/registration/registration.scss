@@ -1,24 +1,22 @@
 @use './../../../variables' as *;
 
-section {
-  > form {
-    margin-top: 3rem;
-    padding: 1rem;
-    border: 1px solid black;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: 1fr 30px;
-    gap: 20px;
+section > form {
+  margin-top: 3rem;
+  padding: 1rem;
+  border: 1px solid black;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: 1fr 30px;
+  gap: 20px;
 
-    div.input-group:has(:required) > label::after {
-      content: ' *';
-    }
+  div.input-group:has(:required) > label::after {
+    content: ' *';
+  }
 
-    > input[type='submit'] {
-      grid-row: 2;
-      grid-column: span 2;
-      cursor: pointer;
-    }
+  > input[type='submit'] {
+    grid-row: 2;
+    grid-column: span 2;
+    cursor: pointer;
   }
 }
 
