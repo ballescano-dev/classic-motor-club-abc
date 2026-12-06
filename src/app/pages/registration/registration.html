@@ -21,24 +21,24 @@
       <legend>Datos del vehículo</legend>
       <div id="vehiclebrand-group" class="input-group">
         <label for="vehiclebrand">Marca del vehículo</label>
-        <input type="text" name="vehiclebrand" id="vehiclebrand" placeholder="{{vehicleExample.brand}}" required>
+        <input type="text" name="vehiclebrand" id="vehiclebrand" placeholder="{{vehicleExample()?.brand}}" required>
       </div>
       <div id="vehiclename-group" class="input-group">
         <label for="vehiclename">Nombre del vehículo</label>
-        <input type="text" name="vehiclename" id="vehiclename" placeholder="{{vehicleExample.name}}" required>
+        <input type="text" name="vehiclename" id="vehiclename" placeholder="{{vehicleExample()?.name}}" required>
       </div>
       <div id="vehicleyear-group" class="input-group">
         <label for="vehicleyear">Año de fabricación del vehículo</label>
         <div class="number-control">
           <button type="button" (click)="removeNumber(vehicleyear)">-</button>
-          <input type="number" name="vehicleyear" #vehicleyear placeholder="{{vehicleExample.year}}" min="1900" max="2000" required>
+          <input type="number" name="vehicleyear" #vehicleyear placeholder="{{vehicleExample()?.year}}" min="1900" max="2000" required>
           <button type="button" (click)="addNumber(vehicleyear)">+</button>
         </div>
       </div>
       <div id="vehiclecategory-group" class="input-group">
         <label for="vehiclecategory">Categoría del vehículo</label>
         <select name="vehiclecategory" id="vehiclecategory" required>
-          @for (category of list; track $index) {
+          @for (category of list(); track $index) {
             <option value="{{category}}">{{category}}</option>
           }
         </select>
@@ -47,7 +47,7 @@
         <label for="vehiclecc">CC del vehículo</label>
         <div class="number-control">
           <button type="button" (click)="removeNumber(vehiclecc)">-</button>
-          <input type="number" name="vehiclecc" #vehiclecc placeholder="{{vehicleExample.cc}}" min="1900" max="2000" required>
+          <input type="number" name="vehiclecc" #vehiclecc placeholder="{{vehicleExample()?.cc}}" min="1900" max="2000" required>
           <button type="button" (click)="addNumber(vehiclecc)">+</button>
         </div>
       </div>
@@ -55,7 +55,7 @@
         <label for="vehiclecv">CV del vehículo</label>
         <div class="number-control">
           <button type="button" (click)="removeNumber(vehiclecv)">-</button>
-          <input type="number" name="vehiclecv" #vehiclecv placeholder="{{vehicleExample.cv}}" min="1900" max="2000" required>
+          <input type="number" name="vehiclecv" #vehiclecv placeholder="{{vehicleExample()?.cv}}" min="1900" max="2000" required>
           <button type="button" (click)="addNumber(vehiclecv)">+</button>
         </div>
       </div>

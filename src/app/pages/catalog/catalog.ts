@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { VehiclesService } from '../../services/vehicles-service';
 
 @Component({
@@ -9,5 +9,5 @@ import { VehiclesService } from '../../services/vehicles-service';
 })
 export class Catalog {
   private service = inject(VehiclesService);
-  vehicles = this.service.getAllVehicles(1950);
+  vehicles = computed(() => this.service.getAllVehicles());
 }

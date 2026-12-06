@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { VehiclesService } from '../../services/vehicles-service';
 
@@ -10,8 +10,8 @@ import { VehiclesService } from '../../services/vehicles-service';
 })
 export class Registration {
   service = inject(VehiclesService);
-  list = this.service.getAllCategories();
-  vehicleExample = this.service.getAllVehicles()[1];
+  list = computed(() => this.service.getAllCategories());
+  vehicleExample = computed(() => this.service.getAllVehicles()[1]);
 
   submitForm() {
     event?.preventDefault();
