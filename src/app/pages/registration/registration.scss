@@ -12,7 +12,7 @@ section {
     grid-template-rows: 1fr 30px;
     gap: 20px;
 
-    label:has(+ :required)::after {
+    div.input-group:has(:required) > label::after {
       content: ' *';
       color: red;
     }
@@ -38,7 +38,7 @@ section > form > fieldset {
 section > form div.input-group {
   margin: 0.7rem 0;
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
+  grid-template-columns: 200px 1fr;
   grid-template-rows: 25px;
   align-items: center;
 
