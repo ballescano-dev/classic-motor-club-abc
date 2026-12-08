@@ -1,1 +1,32 @@
-<p>detail works!</p>
+<a routerLink="/catalogo-vehiculos">Volver al catálogo</a>
+<aside>
+  <button type="button" (click)="previousVehicle()">Vehículo anterior</button>
+  <h2>
+    <span># {{vehicle().id}}</span> {{vehicle().brand}} {{vehicle().name}}
+  </h2>
+  <button type="button" (click)="nextVehicle()">Siguiente vehículo</button>
+</aside>
+<section>
+  <img src="./" alt="Imagen {{vehicle().brand}} {{vehicle().name}}">
+  <table>
+    <caption>Información detallada del vehículo</caption>
+    <thead>
+      <tr>
+        <th>Conductor</th>
+        <th>Año</th>
+        <th>Categoría</th>
+        <th>Potencia</th>
+        <th>Cilindrada</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{{vehicle().driver.name}} {{vehicle().driver.firstLastName}} {{vehicle().driver.secondLastName}}</td>
+        <td>{{vehicle().year}}</td>
+        <td>{{vehicle().category}}</td>
+        <td>{{vehicle().cv}} CV</td>
+        <td>{{vehicle().cc}} cc</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

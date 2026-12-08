@@ -93,4 +93,14 @@ export class VehiclesService {
   getLastVehicleId():number {
     return this._vehicles()[this._vehicles().length-1].id;
   }
+
+  getPreviousId(id:number):number {
+    id = this._vehicles().findIndex(vehicle => vehicle.id === id);
+    return this._vehicles()[(id-1+this._vehicles().length)%this._vehicles().length].id;
+  }
+
+  getNextId(id:number):number {
+    id = this._vehicles().findIndex(vehicle => vehicle.id === id);
+    return this._vehicles()[(id+1)%this._vehicles().length].id;
+  }
 }
