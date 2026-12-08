@@ -75,7 +75,8 @@ export class Itinerary implements AfterViewInit, OnDestroy {
   }
 
   focusStop(stop: RouteStop): void {
-    this.map.flyTo([stop.lat, stop.lng], 15, { duration: 1 });
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    this.map.flyTo([stop.lat, stop.lng], 14, { duration: 1 });
   }
 
   ngOnDestroy(): void {
