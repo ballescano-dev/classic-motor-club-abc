@@ -6,7 +6,7 @@
     "lng": -25.710230084559054
   },
   {
-    "placeName": "Sete Cidades",
+    "placeName": "Mirador Vista do Rei (Sete Cidades)",
     "description": "Primera parada para observar las mejores vistas de la isla.",
     "lat": 37.84023936814795,
     "lng": -25.795035627500287
@@ -18,7 +18,7 @@
     "lng": -25.671518139548894
   },
   {
-    "placeName": "Fábrica de té 'Chá Gorreana'.",
+    "placeName": "Fábrica de té 'Chá Gorreana'",
     "description": "Breve parada para tomar té",
     "lat": 37.81973294646582,
     "lng": -25.401895290721654
@@ -49,7 +49,7 @@
   },
   {
     "placeName": "Furnas",
-    "description": "Parada para relajarse con aguas termales y comer el Cozido das Furnas.",
+    "description": "Parada para relajarse con aguas termales y comer el 'Cozido das Furnas'.",
     "lat": 37.77264286151831,
     "lng": -25.31587124144944
   },
@@ -66,8 +66,8 @@
     "lng": -25.43999091750174
   },
   {
-    "placeName": "Lago de Fuego",
-    "description": "Subimos a ver el último mirador (Mirador del Pico de la Barrosa).",
+    "placeName": "Lago do Fogo",
+    "description": "Subimos a ver el último paraje en el mirador del Pico de la Barrosa.",
     "lat": 37.763427136567174,
     "lng": -25.491344920688682
   },
