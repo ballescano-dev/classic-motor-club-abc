@@ -3,8 +3,8 @@
 @import "leaflet-routing-machine/dist/leaflet-routing-machine.css";
 
 ::selection {
-  background-color: $primary-light;
-  color: $on-primary-light;
+  background-color: $primary;
+  color: $on-primary;
 }
 
 * {
@@ -23,6 +23,6 @@ body {
   flex-direction: column;
   min-height: 100dvh;
   background-color: $parchment;
-  color: $on-surface-light;
+  color: $on-surface;
   font-family: $font-ui;
 }

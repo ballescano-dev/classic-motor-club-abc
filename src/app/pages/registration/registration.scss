@@ -2,31 +2,64 @@
 
 section > form {
   margin-top: 3rem;
-  padding: 1rem;
-  border: 1px solid black;
+  padding: 1.5rem;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-lg;
+  background-color: $surface;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: 1fr 30px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 
   div.input-group:has(:required) > label::after {
     content: ' *';
   }
 
-  > input[type='submit'] {
-    grid-row: 2;
-    grid-column: span 2;
-    cursor: pointer;
+  > div#form-control-btns {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: minmax(44px, auto);
+    gap: 20px;
+
+    > input {
+      grid-row: 1/2;
+      cursor: pointer;
+      width: 90%;
+      justify-self: center;
+      font-family: $font-mono;
+      min-height: 44px;
+      padding: 0.7rem 0;
+      border-radius: $radius-lg;
+      border: none;
+    }
+
+    > input[type='submit'] {
+      grid-column: 1/2;
+      background-color: $on-surface;
+      color: $surface;
+    }
+
+    > input[type='reset'] {
+      grid-column: 2/3;
+      color: $error;
+    }
   }
 }
 
 section > form > fieldset {
-  padding: 0.2rem 1rem;
+  min-width: 0;
+  padding: 0.75rem 1rem 1rem;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-md;
+  background-color: $surface-container;
 
   legend {
     text-transform: uppercase;
     font-weight: bold;
+    font-family: $font-editorial;
     margin: 0 auto;
+    padding: 0 0.5rem;
+    color: $primary;
   }
 }
 
@@ -65,7 +98,7 @@ section > form div.input-group {
   }
 
   option:checked {
-    background-color: $on-primary-container-light;
-    color: $surface-light;
+    background-color: $on-primary-container;
+    color: $surface;
   }
 }

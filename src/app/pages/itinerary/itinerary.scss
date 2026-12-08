@@ -17,8 +17,8 @@ section#route-stops > ol {
   grid-auto-rows: minmax(60px, auto);
 
   > li {
-    background-color: $primary-container-light;
-    color: $surface-light;
+    background-color: $primary-container;
+    color: $surface;
     display: flex;
     transition: 0.3s;
     border-radius: 10px;
@@ -46,7 +46,7 @@ section#route-stops > ol > li > button {
   > span {
     font-family: $font-mono;
     padding-right: 1rem;
-    border-right: 1px dashed $surface-light;
+    border-right: 1px dashed $surface;
   }
 
   > div {

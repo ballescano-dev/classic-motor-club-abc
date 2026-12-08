@@ -11,7 +11,7 @@ header {
   z-index: 1000;
   width: 100%;
   height: $header-height;
-  background-color: $on-primary-light;
+  background-color: $on-primary;
   padding: 1rem;
 }
 
@@ -25,7 +25,7 @@ main:has(app-home) {
 }
 
 footer {
-  background-color: $on-primary-light;
+  background-color: $on-primary;
   display: flex;
   align-items: center;
   padding: 1rem;

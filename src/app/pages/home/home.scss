@@ -4,11 +4,11 @@ section#front-container {
   padding: 0;
   width: 100%;
   height: 600px;
-  background-image: linear-gradient(to right, $primary-container-light 0%, transparent 150%), url('/img/old_cars.webp');
+  background-image: linear-gradient(to right, $primary-container 0%, transparent 150%), url('/img/old_cars.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  color: $on-primary-light;
+  color: $on-primary;
   display: flex;
   align-items: center;
 }
@@ -26,7 +26,7 @@ section#front-container {
 #front-container span {
   font-family: $font-mono;
   text-transform: uppercase;
-  background-color: $tertiary-light;
+  background-color: $tertiary;
   width: fit-content;
   padding: 0.5rem;
   border-radius: 10px;
@@ -49,13 +49,13 @@ section#front-container {
 }
 
 #front-container > div div > a:first-child {
-  color: $on-primary-light;
-  background-color: $on-secondary-container-light;
+  color: $on-primary;
+  background-color: $on-secondary-container;
 }
 
 #front-container > div div > a:last-child {
-  color: $on-surface-light;
-  background-color: $background-light;
+  color: $on-surface;
+  background-color: $background;
 }
 
 #front-container > div div > a:hover {
