@@ -1,7 +1,7 @@
 <section>
   <h2>¡Inscribe tu vehículo para participar en la salida!</h2>
   <p>Mira <a routerLink="/catalogo-vehiculos">aquí</a> todos los que ya se han apuntado.</p>
-  <form (ngSubmit)=submitForm() action="" method="post">
+  <form (ngSubmit)="submitForm()" (input)="markAsChanged()" action="" method="post">
     <fieldset id="driver-info">
       <legend>Datos del conductor</legend>
       <div id="firstName-group" class="input-group">
