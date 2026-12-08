@@ -6,7 +6,12 @@
     "year": 1927,
     "category": "Turismo",
     "cc": 2896,
-    "cv": 20
+    "cv": 20,
+    "driver": {
+      "name": "Vicente",
+      "firstLastName": "García",
+      "secondLastName": "López"
+    }
   },
   {
     "id": 2,
@@ -15,7 +20,12 @@
     "year": 1924,
     "category": "Competición",
     "cc": 1991,
-    "cv": 90
+    "cv": 90,
+    "driver": {
+      "name": "Beatriz",
+      "firstLastName": "Martínez",
+      "secondLastName": "Ruiz"
+    }
   },
   {
     "id": 3,
@@ -24,7 +34,12 @@
     "year": 1938,
     "category": "Berlina",
     "cc": 1911,
-    "cv": 46
+    "cv": 46,
+    "driver": {
+      "name": "Carlos",
+      "firstLastName": "Fernández",
+      "secondLastName": "Sánchez"
+    }
   },
   {
     "id": 4,
@@ -33,7 +48,12 @@
     "year": 1954,
     "category": "Deportivo",
     "cc": 2996,
-    "cv": 215
+    "cv": 215,
+    "driver": {
+      "name": "Daniela",
+      "firstLastName": "González",
+      "secondLastName": "Pérez"
+    }
   },
   {
     "id": 5,
@@ -42,7 +62,12 @@
     "year": 1955,
     "category": "Utilitario",
     "cc": 425,
-    "cv": 12
+    "cv": 12,
+    "driver": {
+      "name": "Eduardo",
+      "firstLastName": "Rodríguez",
+      "secondLastName": "Torres"
+    }
   },
   {
     "id": 6,
@@ -51,7 +76,12 @@
     "year": 1957,
     "category": "Utilitario",
     "cc": 479,
-    "cv": 13
+    "cv": 13,
+    "driver": {
+      "name": "Lucía",
+      "firstLastName": "Hernández",
+      "secondLastName": "Díaz"
+    }
   },
   {
     "id": 7,
@@ -60,7 +90,12 @@
     "year": 1963,
     "category": "Utilitario",
     "cc": 767,
-    "cv": 29
+    "cv": 29,
+    "driver": {
+      "name": "Mateo",
+      "firstLastName": "López",
+      "secondLastName": "Romero"
+    }
   },
   {
     "id": 8,
@@ -69,7 +104,12 @@
     "year": 1961,
     "category": "Gran Turismo",
     "cc": 3781,
-    "cv": 265
+    "cv": 265,
+    "driver": {
+      "name": "Sofía",
+      "firstLastName": "Álvarez",
+      "secondLastName": "Navarro"
+    }
   },
   {
     "id": 9,
@@ -78,7 +118,12 @@
     "year": 1973,
     "category": "Deportivo",
     "cc": 2687,
-    "cv": 210
+    "cv": 210,
+    "driver": {
+      "name": "Javier",
+      "firstLastName": "Muñoz",
+      "secondLastName": "Castillo"
+    }
   },
   {
     "id": 10,
@@ -87,7 +132,12 @@
     "year": 1967,
     "category": "Muscle Car",
     "cc": 4727,
-    "cv": 225
+    "cv": 225,
+    "driver": {
+      "name": "Valentina",
+      "firstLastName": "Jiménez",
+      "secondLastName": "Moreno"
+    }
   },
   {
     "id": 11,
@@ -96,7 +146,12 @@
     "year": 1964,
     "category": "Compacto",
     "cc": 1275,
-    "cv": 76
+    "cv": 76,
+    "driver": {
+      "name": "Diego",
+      "firstLastName": "Alonso",
+      "secondLastName": "Gutiérrez"
+    }
   },
   {
     "id": 12,
@@ -105,7 +160,12 @@
     "year": 1962,
     "category": "Gran Turismo",
     "cc": 2953,
-    "cv": 300
+    "cv": 300,
+    "driver": {
+      "name": "Martina",
+      "firstLastName": "Domínguez",
+      "secondLastName": "Vázquez"
+    }
   },
   {
     "id": 13,
@@ -114,7 +174,12 @@
     "year": 1968,
     "category": "Utilitario",
     "cc": 1285,
-    "cv": 40
+    "cv": 40,
+    "driver": {
+      "name": "Pablo",
+      "firstLastName": "Serrano",
+      "secondLastName": "Rubio"
+    }
   },
   {
     "id": 14,
@@ -123,7 +188,12 @@
     "year": 1969,
     "category": "Berlina",
     "cc": 2175,
-    "cv": 109
+    "cv": 109,
+    "driver": {
+      "name": "Carmen",
+      "firstLastName": "Ortega",
+      "secondLastName": "Molina"
+    }
   },
   {
     "id": 15,
@@ -132,7 +202,12 @@
     "year": 1968,
     "category": "Superdeportivo",
     "cc": 3929,
-    "cv": 350
+    "cv": 350,
+    "driver": {
+      "name": "Gabriel",
+      "firstLastName": "Delgado",
+      "secondLastName": "Castro"
+    }
   },
   {
     "id": 16,
@@ -141,7 +216,12 @@
     "year": 1969,
     "category": "Muscle Car",
     "cc": 7206,
-    "cv": 375
+    "cv": 375,
+    "driver": {
+      "name": "Irene",
+      "firstLastName": "Ramos",
+      "secondLastName": "Gil"
+    }
   },
   {
     "id": 17,
@@ -150,7 +230,12 @@
     "year": 1965,
     "category": "Deportivo",
     "cc": 5359,
-    "cv": 300
+    "cv": 300,
+    "driver": {
+      "name": "Nicolás",
+      "firstLastName": "Márquez",
+      "secondLastName": "Vega"
+    }
   },
   {
     "id": 18,
@@ -159,7 +244,12 @@
     "year": 1971,
     "category": "Descapotable",
     "cc": 1608,
-    "cv": 110
+    "cv": 110,
+    "driver": {
+      "name": "Elena",
+      "firstLastName": "Flores",
+      "secondLastName": "Iglesias"
+    }
   },
   {
     "id": 19,
@@ -168,7 +258,12 @@
     "year": 1971,
     "category": "Competición",
     "cc": 1565,
-    "cv": 138
+    "cv": 138,
+    "driver": {
+      "name": "Andrés",
+      "firstLastName": "Cabrera",
+      "secondLastName": "Reyes"
+    }
   },
   {
     "id": 20,
@@ -177,6 +272,11 @@
     "year": 1974,
     "category": "Berlina Deportiva",
     "cc": 1990,
-    "cv": 170
+    "cv": 170,
+    "driver": {
+      "name": "Carla",
+      "firstLastName": "Medina",
+      "secondLastName": "Santos"
+    }
   }
 ]
