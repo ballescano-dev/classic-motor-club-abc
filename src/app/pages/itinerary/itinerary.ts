@@ -47,6 +47,13 @@ export class Itinerary implements AfterViewInit, OnDestroy {
     // inicializar el mapa con setView([latitud, longitud], zoom)
     this.map = leaflet.map('map').setView([37.84326706312547, -25.26735007034821], 10);
 
+    leaflet.Icon.Default.mergeOptions({
+      imagePath: '/',
+      iconRetinaUrl: 'marker-icon-2x.png',
+      iconUrl: 'marker-icon.png',
+      shadowUrl: 'marker-shadow.png'
+    });
+
     // cargar OpenStreetMap
     leaflet.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '© OpenStreetMap contributors'}).addTo(this.map);
 
