@@ -36,7 +36,7 @@ export class Registration {
       category: String(values.get('vehicleCategory')),
       cc: Number(values.get('vehicleCc')),
       cv: Number(values.get('vehicleCv')),
-      year: Number(values.get('vehicleCategory')),
+      year: Number(values.get('vehicleYear')),
       name: String(values.get('vehicleName')),
       driver: {
         name: String(values.get('firstName')),
@@ -44,6 +44,7 @@ export class Registration {
         secondLastName: String(values.get('secondLastName')),
       }
     };
+    console.log(vehileData);
     this.service.updateVehiclesList(vehileData);
     this.router.navigateByUrl('/catalogo-vehiculos');
   }
