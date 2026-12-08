@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { NotFound } from './pages/not-found/not-found';
 import { dynamicTitle, vehiclesResolver } from './resolvers/vehicles-resolver';
+import { notSavedGuard } from './guards/not-saved-guard';
 
 const formatTitle = (component:string):string => {
   return `${component.slice(0,1).toUpperCase()}${component.slice(1)} | Classic Motor Club`;
@@ -37,7 +38,8 @@ export const routes: Routes = [
   {
     path: 'inscripcion',
     title: formatTitle('inscripción'),
-    loadComponent: () => import('./pages/registration/registration').then((m) => m.Registration)
+    loadComponent: () => import('./pages/registration/registration').then((m) => m.Registration),
+    canDeactivate: [notSavedGuard]
   },
   {
     path: 'guia-estilo',
