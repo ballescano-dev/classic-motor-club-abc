@@ -6,5 +6,5 @@ export interface NotSaved {
 
 export const notSavedGuard: CanDeactivateFn<NotSaved> = (component, currentRoute, currentState, nextState) => {
   if (!component.itemsNotSaved()) return true;
-  return confirm('Hay cambios sin guardar... ¿desea salir?');
+  return confirm('Hay cambios sin guardar... ¿desea continuar?');
 };
