@@ -1,8 +1,20 @@
-@for (vehicle of vehicles(); track vehicle.id) {
-  <p>{{vehicle.id}}</p>
-  <p>{{vehicle.category}}</p>
-  <p>{{vehicle.brand}}</p>
-  <p>{{vehicle.name}}</p>
-  <p>{{vehicle.year}}</p>
-}
-
+<h2>Participantes</h2>
+<form action="">
+  <label for="search">
+    Buscar
+    <input type="search" name="search" id="search" (input)="searchVehicle($event)"/>
+  </label>
+</form>
+<ol>
+  @for (vehicle of vehiclesList(); track vehicle.id) {
+    <li>
+      <a [routerLink]="['/catalogo-vehiculos', vehicle.id]">
+        <img src="./" alt="Imagen {{vehicle.brand}} {{vehicle.name}}">
+        <div>
+          <p>{{vehicle.brand}} {{vehicle.name}}</p>
+          <small>{{vehicle.driver.name}} {{vehicle.driver.firstLastName}} {{vehicle.driver.secondLastName}}</small>
+        </div>
+      </a>
+    </li>
+  }
+</ol>
