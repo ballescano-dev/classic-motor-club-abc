@@ -26,7 +26,7 @@ export class Itinerary implements AfterViewInit, OnDestroy {
   private readonly _routeStops = signal<RouteStop[]>([]);
   readonly routeStops = this._routeStops.asReadonly();
 
-  ngAfterViewInit(): void {
+  ngAfterViewInit():void {
     this.http.get<RouteStop[]>('/mocks/route-stops.json')
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
@@ -43,7 +43,7 @@ export class Itinerary implements AfterViewInit, OnDestroy {
       });
   }
 
-  private initMap(stops: RouteStop[]):void {
+  private initMap(stops:RouteStop[]):void {
     // inicializar el mapa con setView([latitud, longitud], zoom)
     this.map = leaflet.map('map').setView([37.84326706312547, -25.26735007034821], 10);
 
@@ -74,12 +74,12 @@ export class Itinerary implements AfterViewInit, OnDestroy {
     }).addTo(this.map);
   }
 
-  focusStop(stop: RouteStop): void {
+  focusStop(stop:RouteStop):void {
     window.scrollTo({top: 0, behavior: 'smooth'});
     this.map.flyTo([stop.lat, stop.lng], 14, { duration: 1 });
   }
 
-  ngOnDestroy(): void {
+  ngOnDestroy():void {
     if (this.map) this.map.remove();
   }
 }
