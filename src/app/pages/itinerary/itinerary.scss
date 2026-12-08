@@ -4,6 +4,7 @@ div#map {
   width: 100%;
   height: 50dvh;
   margin: 1rem auto;
+  border-radius: 20px;
 }
 
 section#route-stops > ol {
@@ -20,6 +21,7 @@ section#route-stops > ol {
     color: $surface-light;
     display: flex;
     transition: 0.3s;
+    border-radius: 10px;
 
     &:hover {
       transform: translateY(-5px);
