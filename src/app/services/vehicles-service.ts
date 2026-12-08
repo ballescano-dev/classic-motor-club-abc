@@ -10,7 +10,14 @@ export interface Vehicle {
   category:string;
   cc:number;
   cv:number;
+  driver:Driver;
 };
+
+export interface Driver {
+  name:string;
+  firstLastName:string;
+  secondLastName:string;
+}
 
 @Service()
 export class VehiclesService {
@@ -48,5 +55,42 @@ export class VehiclesService {
       if (cont === list.length) list.push(vehicle.category);
     }
     return list;
+  }
+
+  updateVehiclesList(vehicleData:Vehicle, id?:number):void {
+    for (const vehicle of this._vehicles()) {
+      if (vehicle.id === id) {
+        vehicle.brand = vehicleData.brand;
+        vehicle.category = vehicleData.category;
+        vehicle.cc = vehicleData.cc;
+        vehicle.cv = vehicleData.cv;
+        vehicle.name = vehicleData.name;
+        vehicle.year = vehicleData.year;
+        vehicle.driver.name = vehicleData.driver.name;
+        vehicle.driver.firstLastName = vehicleData.driver.firstLastName;
+        vehicle.driver.secondLastName = vehicleData.driver.secondLastName ?? '';
+        return;
+      }
+    }
+
+    const newVehicle:Vehicle = {
+      id: this.getLastVehicleId() + 1,
+      brand: vehicleData.brand,
+      category: vehicleData.category,
+      cc: vehicleData.cc,
+      cv: vehicleData.cv,
+      name: vehicleData.name,
+      year: vehicleData.year,
+      driver: {
+        name: vehicleData.driver.name,
+        firstLastName: vehicleData.driver.firstLastName,
+        secondLastName: vehicleData.driver.secondLastName ?? ''
+      }
+    };
+    this._vehicles().push(newVehicle);
+  }
+
+  getLastVehicleId():number {
+    return this._vehicles()[this._vehicles().length-1].id;
   }
 }

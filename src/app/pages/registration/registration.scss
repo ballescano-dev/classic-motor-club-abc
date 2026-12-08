@@ -14,7 +14,7 @@ section > form {
     content: ' *';
   }
 
-  > div#form-control-btns {
+  > div#form-control-input {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
