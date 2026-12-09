@@ -10,7 +10,7 @@
     <label for="decade">Década</label>
     <select id="decade" name="decade" (change)="filterByDecade($event)">
       <option value="">Todas las décadas</option>
-      @for (decade of decades(); track decade) {
+      @for (decade of decades; track decade) {
         <option value="{{decade}}">Década de {{decade}}</option>
       }
     </select>

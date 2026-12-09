@@ -21,6 +21,7 @@ export class Catalog {
   categoria = input<string>();
   categories = computed(() => this.service.getAllCategories());
   vehicles = computed(() => this.service.getAllVehicles(this.categoria()));
+  decades = [1900, 1910, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000];
   private searchTerm = signal('');
   vehiclesList = computed(() => {
     const term = this.searchTerm().trim().toLocaleLowerCase();
@@ -48,6 +49,7 @@ export class Catalog {
 
   filterByDecade($event:Event) {
     const option = $event.currentTarget;
+    console.log(option)
     if (!(option instanceof HTMLFormElement)) return;
     return this.vehicles().filter(vehicle => (vehicle.year >= Number(option.value) && vehicle.year < Number(option.value)+10))
   }
