@@ -46,13 +46,6 @@ export class Catalog {
     this.searchTerm.set(input.value);
   }
 
-  filterByDecade($event:Event) {
-    const option = $event.currentTarget;
-    console.log(option)
-    if (!(option instanceof HTMLFormElement)) return;
-    return this.vehicles().filter(vehicle => (vehicle.year >= Number(option.value) && vehicle.year < Number(option.value)+10))
-  }
-
   // async fillVehicleImage(vehicleBrand:string, vehicleName:string):string {
   //   let name = vehicleName[0];
   //   for (let i = 1; i < vehicleName.length; i++) {

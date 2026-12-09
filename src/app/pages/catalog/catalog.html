@@ -6,15 +6,6 @@
       <a routerLink="/catalogo-vehiculos" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" [queryParams]="{categoria: category}">{{category.slice(0,1).toUpperCase()}}{{category.slice(1).toLowerCase()}}</a>
     }
   </nav>
-  <div class="decade-filter">
-    <label for="decade">Década</label>
-    <select id="decade" name="decade" (change)="filterByDecade($event)">
-      <option value="">Todas las décadas</option>
-      @for (decade of decades; track decade) {
-        <option value="{{decade}}">Década de {{decade}}</option>
-      }
-    </select>
-  </div>
   <form class="catalog-search" action="">
     <label for="search">Buscar</label>
     <input type="search" name="search" id="search" placeholder="Marca, modelo o participante" (input)="searchVehicle($event)"/>
