@@ -103,7 +103,7 @@ section > form div.input-group {
   }
 }
 
-@media (max-width: 768px), (max-width: 375px) {
+@media (max-width: 975px) {
   section > form {
     grid-template-columns: 1fr;
     grid-template-rows: repeat(2, 1fr) 50px;
@@ -124,13 +124,11 @@ section > form div.input-group {
       grid-row: 4/5;
     }
   }
-}
 
-@media (max-width: 375px) {
-  section > form > fieldset > div {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+  section > form > fieldset div.input-group {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    row-gap: 0.5rem;
     align-items: start;
   }
 }

@@ -28,6 +28,7 @@ export class Registration {
     $event.preventDefault();
     const form = $event.currentTarget;
     if (!(form instanceof HTMLFormElement)) return;
+    if (!form.reportValidity()) return;
 
     const values = new FormData(form);
     const vehileData:Vehicle = {

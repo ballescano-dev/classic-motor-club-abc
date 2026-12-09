@@ -38,6 +38,7 @@
       <div id="vehicleCategory-group" class="input-group">
         <label for="vehicleCategory">Categoría</label>
         <select name="vehicleCategory" id="vehicleCategory" required>
+          <option value="" disabled selected>Elige una categoría</option>
           @for (category of list(); track $index) {
             <option value="{{category}}">{{category}}</option>
           }
