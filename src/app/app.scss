@@ -3,23 +3,21 @@
 :host {
   display: grid;
   grid-template-columns: 1fr;
-  grid-template-rows: $header-height 1fr $footer-height;
+  grid-template-rows: 1fr $footer-height;
   min-height: 100dvh;
 }
 
 header {
-  grid-column: 1/-1;
-  grid-row: 1/2;
   position: fixed;
   z-index: 1000;
   width: 100%;
+  height: $header-height;
   background-color: $on-primary;
-  padding: 1rem;
 }
 
 main {
   grid-column: 1/-1;
-  grid-row: 2/3;
+  grid-row: 1/2;
   padding: $header-height 2rem 2rem 2rem;
 }
 
@@ -30,18 +28,36 @@ main:has(app-home) {
 footer {
   width: 100%;
   grid-column: 1/-1;
-  grid-row: 3/4;
+  grid-row: 2/3;
   background-color: $on-primary;
   display: flex;
   align-items: center;
 }
 
 @media (max-width: 768px) {
+  header {
+    height: calc($header-height + 40px);
+  }
+
+  main {
+    padding-top: calc($header-height + 40px);
+  }
+
   main:has(app-home) {
-    padding: $header-height 0 0 0;
+    padding: calc($header-height + 40px) 0 0 0;
   }
 }
 
 @media (max-width: 375px) {
+  header {
+    height: calc($header-height + 80px);
+  }
 
+  main {
+    padding-top: calc($header-height + 80px);
+  }
+
+  main:has(app-home) {
+    padding-top: calc($header-height + 80px);
+  }
 }
