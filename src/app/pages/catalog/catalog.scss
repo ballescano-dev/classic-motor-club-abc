@@ -1,20 +1,114 @@
 @use './../../../variables' as *;
 
-form {
-  text-align: end;
-  padding: 1rem 0;
+.catalog-filters {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-lg;
+  background-color: $surface;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+}
 
-  input[type='search'] {
-    font-family: $font-mono;
-    margin-left: 1rem;
-    padding: 0.3rem 0.5rem;
-    background-color: $on-tertiary-container;
-    color: $tertiary-container;
-    border: none;
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid $outline-variant;
     border-radius: $radius-full;
+    background-color: $surface-container;
+    color: $on-surface;
+    font-family: $font-ui;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background-color $motion-state-duration $motion-state-timing,
+      border-color $motion-state-duration $motion-state-timing,
+      color $motion-state-duration $motion-state-timing;
+
+    &:hover {
+      border-color: $primary;
+      background-color: $surface-high;
+    }
 
     &:focus-visible {
-      box-shadow: 6px 4px 10px $outline;
+      outline: 2px solid $primary;
+      outline-offset: 2px;
+    }
+
+    &.active {
+      border-color: $primary;
+      background-color: $primary;
+      color: $on-primary;
+    }
+  }
+}
+
+.decade-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: auto;
+
+  > label {
+    color: $on-surface-variant;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  > select {
+    min-height: 42px;
+    padding: 0.5rem 2rem 0.5rem 0.85rem;
+    border: 1px solid $outline-variant;
+    border-radius: $radius-full;
+    background-color: $surface-lowest;
+    color: $on-surface;
+    font-family: $font-ui;
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.catalog-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+
+  > label {
+    color: $on-surface-variant;
+    font-weight: 600;
+  }
+
+  > input[type='search'] {
+    font-family: $font-mono;
+    width: min(280px, 30vw);
+    min-height: 42px;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid $outline-variant;
+    border-radius: $radius-full;
+    background-color: $surface-lowest;
+    color: $on-surface;
+    font-family: $font-ui;
+    transition: border-color $motion-state-duration $motion-state-timing,
+      box-shadow $motion-state-duration $motion-state-timing;
+
+    &:focus-visible {
+      outline: none;
+      border-color: $primary;
+      box-shadow: 0 0 0 3px rgba($primary, 0.16);
     }
   }
 }
@@ -66,12 +160,51 @@ ol > li > a > div {
 }
 
 @media (max-width: 768px) {
+  .catalog-filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .decade-filter,
+  .catalog-search {
+    margin-left: 0;
+  }
+
+  .decade-filter {
+    justify-content: space-between;
+
+    > select {
+      flex: 1;
+    }
+  }
+
+  .catalog-search {
+    > input[type='search'] {
+      width: min(100%, 420px);
+      flex: 1;
+    }
+  }
+
   ol {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 375px) {
+  .catalog-filters {
+    padding: 0.75rem;
+  }
+
+  .catalog-search {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    > input[type='search'] {
+      width: 100%;
+    }
+  }
+
   ol {
     grid-template-columns: 1fr;
   }

@@ -1,11 +1,25 @@
 <h2>Participantes</h2>
-<!-- TODO: FILTROS POR CATEOGRÍA Y DÉCADA -->
-<form action="">
-  <label for="search">
-    Buscar
-    <input type="search" name="search" id="search" (input)="searchVehicle($event)"/>
-  </label>
-</form>
+<div class="catalog-filters">
+  <nav class="category-filters" aria-label="Filtrar por categoría">
+    <a routerLink="/catalogo-vehiculos" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Todos</a>
+    @for (category of categories(); track $index) {
+      <a routerLink="/catalogo-vehiculos" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" [queryParams]="{categoria: category}">{{category.slice(0,1).toUpperCase()}}{{category.slice(1).toLowerCase()}}</a>
+    }
+  </nav>
+  <div class="decade-filter">
+    <label for="decade">Década</label>
+    <select id="decade" name="decade" (change)="filterByDecade($event)">
+      <option value="">Todas las décadas</option>
+      @for (decade of decades(); track decade) {
+        <option value="{{decade}}">Década de {{decade}}</option>
+      }
+    </select>
+  </div>
+  <form class="catalog-search" action="">
+    <label for="search">Buscar</label>
+    <input type="search" name="search" id="search" placeholder="Marca, modelo o participante" (input)="searchVehicle($event)"/>
+  </form>
+</div>
 <ol>
   @for (vehicle of vehiclesList(); track vehicle.id) {
     <li>

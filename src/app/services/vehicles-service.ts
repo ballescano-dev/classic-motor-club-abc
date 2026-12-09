@@ -28,16 +28,19 @@ export class VehiclesService {
   );
   readonly vehicles = this._vehicles;
 
-  getAllVehicles(filter?:string|number):Vehicle[] {
+  getAllVehicles(filter?:string):Vehicle[] {
     return filter
             ?
             this._vehicles().filter(
-              vehicle => (vehicle.year >= Number(filter) && vehicle.year < Number(filter)+10) ||
-              vehicle.category.toLowerCase() === String(filter).toLowerCase() ||
+              vehicle => vehicle.category.toLowerCase() === String(filter).toLowerCase() ||
               vehicle.brand.toLowerCase() === String(filter).toLowerCase()
             )
             :
             this._vehicles();
+  }
+
+  getVehiclesByDecade(year:number):Vehicle[] {
+    return this._vehicles().filter(vehicle => (vehicle.year >= Number(year) && vehicle.year < Number(year)+10))
   }
 
   getVehicleById(id:number):Vehicle|undefined {

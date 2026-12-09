@@ -1,6 +1,6 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { VehiclesService } from '../../services/vehicles-service';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 // interface CommonsResponse {
 //   query?: {
@@ -11,14 +11,16 @@ import { RouterLink } from '@angular/router';
 // }
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, RouterLinkActive],
   selector: 'app-catalog',
   styleUrl: './catalog.scss',
   templateUrl: './catalog.html',
 })
 export class Catalog {
   private service = inject(VehiclesService);
-  vehicles = computed(() => this.service.getAllVehicles());
+  categoria = input<string>();
+  categories = computed(() => this.service.getAllCategories());
+  vehicles = computed(() => this.service.getAllVehicles(this.categoria()));
   private searchTerm = signal('');
   vehiclesList = computed(() => {
     const term = this.searchTerm().trim().toLocaleLowerCase();
@@ -42,6 +44,12 @@ export class Catalog {
     if (!(input instanceof HTMLInputElement)) return;
 
     this.searchTerm.set(input.value);
+  }
+
+  filterByDecade($event:Event) {
+    const option = $event.currentTarget;
+    if (!(option instanceof HTMLFormElement)) return;
+    return this.vehicles().filter(vehicle => (vehicle.year >= Number(option.value) && vehicle.year < Number(option.value)+10))
   }
 
   // async fillVehicleImage(vehicleBrand:string, vehicleName:string):string {
