@@ -60,6 +60,7 @@ export class Itinerary implements AfterViewInit, OnDestroy {
     // calcular y dibujar la ruta
     leaflet.Routing.control({
       waypoints: stops.map(stop => leaflet.latLng(stop.lat, stop.lng)),
+      show: false,
       routeWhileDragging: true,
       lineOptions: {
         styles: [
