@@ -11,7 +11,11 @@
       "name": "Vicente",
       "firstLastName": "García",
       "secondLastName": "López"
-    }
+    },
+    "history": [
+      { "year": 1927, "title": "Presentación", "description": "Henry Ford comercializa el modelo y lo convierte en uno de los automóviles más difundidos de su época." },
+      { "year": 1941, "title": "Final de producción", "description": "La fabricación finaliza después de casi dos décadas en el mercado." }
+    ]
   },
   {
     "id": 2,
@@ -25,7 +29,11 @@
       "name": "Beatriz",
       "firstLastName": "Martínez",
       "secondLastName": "Ruiz"
-    }
+    },
+    "history": [
+      { "year": 1924, "title": "Nacimiento del Type 35", "description": "Bugatti presenta un monoplaza compacto preparado para las carreras europeas." },
+      { "year": 1926, "title": "Dominio deportivo", "description": "El Type 35 consigue numerosos triunfos internacionales y consolida su leyenda." }
+    ]
   },
   {
     "id": 3,
@@ -39,7 +47,11 @@
       "name": "Carlos",
       "firstLastName": "Fernández",
       "secondLastName": "Sánchez"
-    }
+    },
+    "history": [
+      { "year": 1938, "title": "Lanzamiento", "description": "Citroën presenta la Traction Avant 11 CV con tracción delantera y carrocería autosportante." },
+      { "year": 1957, "title": "Últimas unidades", "description": "La serie concluye su producción después de una exitosa carrera comercial." }
+    ]
   },
   {
     "id": 4,
@@ -53,7 +65,11 @@
       "name": "Daniela",
       "firstLastName": "González",
       "secondLastName": "Pérez"
-    }
+    },
+    "history": [
+      { "year": 1954, "title": "Debut en competición", "description": "Mercedes-Benz presenta el 300 SL con una innovadora estructura tubular y puertas de ala de gaviota." },
+      { "year": 1957, "title": "Fin de fabricación", "description": "Cierra la producción de la versión Coupé después de establecerse como un gran turismo icónico." }
+    ]
   },
   {
     "id": 5,
@@ -67,7 +83,11 @@
       "name": "Eduardo",
       "firstLastName": "Rodríguez",
       "secondLastName": "Torres"
-    }
+    },
+    "history": [
+      { "year": 1948, "title": "Primeros diseños", "description": "Citroën desarrolla el 2 CV como un coche sencillo, económico y de uso cotidiano." },
+      { "year": 1990, "title": "Fin de producción", "description": "La última unidad sale de la línea portuguesa tras más de cuatro décadas de fabricación." }
+    ]
   },
   {
     "id": 6,
@@ -81,7 +101,11 @@
       "name": "Lucía",
       "firstLastName": "Hernández",
       "secondLastName": "Díaz"
-    }
+    },
+    "history": [
+      { "year": 1936, "title": "Origen", "description": "Fiat inicia la saga Topolino con un pequeño coche pensado para hacer accesible el automóvil." },
+      { "year": 1955, "title": "La Serie 500", "description": "El modelo 500 Topolino representa la evolución final del popular automóvil italiano." }
+    ]
   },
   {
     "id": 7,
@@ -95,7 +119,11 @@
       "name": "Mateo",
       "firstLastName": "López",
       "secondLastName": "Romero"
-    }
+    },
+    "history": [
+      { "year": 1957, "title": "Nacimiento del 600", "description": "SEAT fabrica bajo licencia el pequeño 600, destinado a la motorización de España." },
+      { "year": 1963, "title": "Versión D", "description": "La variante 600 D incorpora mejoras mecánicas y de confort." }
+    ]
   },
   {
     "id": 8,
@@ -109,7 +137,11 @@
       "name": "Sofía",
       "firstLastName": "Álvarez",
       "secondLastName": "Navarro"
-    }
+    },
+    "history": [
+      { "year": 1961, "title": "Presentación", "description": "Jaguar revela el E-Type como un deportivo de gran rendimiento y diseño aerodinámico." },
+      { "year": 1975, "title": "Final de la serie", "description": "La producción del E-Type termina tras establecerlo como una de las líneas deportivas más reconocibles." }
+    ]
   },
   {
     "id": 9,
@@ -123,7 +155,11 @@
       "name": "Javier",
       "firstLastName": "Muñoz",
       "secondLastName": "Castillo"
-    }
+    },
+    "history": [
+      { "year": 1973, "title": "Carrera RS", "description": "Porsche presenta la 911 Carrera RS 2.7, creada para homologar su versión de competición." },
+      { "year": 1974, "title": "Leyenda homologada", "description": "El modelo mantiene su valor como uno de los Porsche clásicos más codiciados." }
+    ]
   },
   {
     "id": 10,
@@ -137,7 +173,11 @@
       "name": "Valentina",
       "firstLastName": "Jiménez",
       "secondLastName": "Moreno"
-    }
+    },
+    "history": [
+      { "year": 1967, "title": "Primera generación", "description": "Ford presenta el Mustang Fastback como un coupé deportivo de gran personalidad." },
+      { "year": 1973, "title": "Cambio de generación", "description": "La primera etapa de este modelo termina antes de la llegada de la siguiente plataforma." }
+    ]
   },
   {
     "id": 11,
@@ -151,7 +191,11 @@
       "name": "Diego",
       "firstLastName": "Alonso",
       "secondLastName": "Gutiérrez"
-    }
+    },
+    "history": [
+      { "year": 1964, "title": "Era Mini Cooper", "description": "El Mini Cooper S se convierte en uno de los compactos más competitivos del automovilismo." },
+      { "year": 2000, "title": "Fin del modelo clásico", "description": "La producción del Mini original finaliza tras más de cuatro décadas." }
+    ]
   },
   {
     "id": 12,
@@ -165,7 +209,11 @@
       "name": "Martina",
       "firstLastName": "Domínguez",
       "secondLastName": "Vázquez"
-    }
+    },
+    "history": [
+      { "year": 1962, "title": "Homologación deportiva", "description": "Ferrari desarrolla el 250 GTO para competir en carreras internacionales de gran turismo." },
+      { "year": 1964, "title": "Cierre de producción", "description": "Solo se construyen unas pocas unidades antes de finalizar su fabricación." }
+    ]
   },
   {
     "id": 13,
@@ -179,7 +227,11 @@
       "name": "Pablo",
       "firstLastName": "Serrano",
       "secondLastName": "Rubio"
-    }
+    },
+    "history": [
+      { "year": 1965, "title": "Motor 1300", "description": "Volkswagen amplía la oferta del Escarabajo con una motorización de mayor cilindrada." },
+      { "year": 2003, "title": "Fin de la producción", "description": "La producción mundial del Escarabajo concluye después de una trayectoria extraordinariamente larga." }
+    ]
   },
   {
     "id": 14,
@@ -193,7 +245,11 @@
       "name": "Carmen",
       "firstLastName": "Ortega",
       "secondLastName": "Molina"
-    }
+    },
+    "history": [
+      { "year": 1969, "title": "DS 21 Pallas", "description": "Citroën ofrece una versión especialmente equipada de su berlina tecnológica." },
+      { "year": 1975, "title": "Retirada del modelo", "description": "La serie DS termina su producción y pasa a ser un referente del diseño francés." }
+    ]
   },
   {
     "id": 15,
@@ -207,7 +263,11 @@
       "name": "Gabriel",
       "firstLastName": "Delgado",
       "secondLastName": "Castro"
-    }
+    },
+    "history": [
+      { "year": 1966, "title": "Diseño definitivo", "description": "Lamborghini presenta el Miura como un superdeportivo con motor central-trasero." },
+      { "year": 1973, "title": "Última serie", "description": "El Miura deja de fabricarse tras sentar las bases del moderno superdeportivo." }
+    ]
   },
   {
     "id": 16,
@@ -221,7 +281,11 @@
       "name": "Irene",
       "firstLastName": "Ramos",
       "secondLastName": "Gil"
-    }
+    },
+    "history": [
+      { "year": 1969, "title": "Presentación del R/T", "description": "Dodge comercializa la variante Charger R/T con un enfoque claramente deportivo." },
+      { "year": 1970, "title": "Etapa de competición", "description": "El Charger se convierte en una imagen representativa de los muscle cars estadounidenses." }
+    ]
   },
   {
     "id": 17,
@@ -235,7 +299,11 @@
       "name": "Nicolás",
       "firstLastName": "Márquez",
       "secondLastName": "Vega"
-    }
+    },
+    "history": [
+      { "year": 1963, "title": "Nueva C2", "description": "Chevrolet presenta la segunda generación de Corvette Stingray con diseño de botella de Coca-Cola." },
+      { "year": 1967, "title": "Final de generación", "description": "Concluye la producción de la C2 antes del lanzamiento de la generación siguiente." }
+    ]
   },
   {
     "id": 18,
@@ -249,7 +317,11 @@
       "name": "Elena",
       "firstLastName": "Flores",
       "secondLastName": "Iglesias"
-    }
+    },
+    "history": [
+      { "year": 1966, "title": "Lanzamiento", "description": "Fiat inicia la producción del 124 Sport Spider de inspiración deportiva." },
+      { "year": 1985, "title": "Cierre de producción", "description": "La producción europea del Spider finaliza después de casi dos décadas." }
+    ]
   },
   {
     "id": 19,
@@ -263,7 +335,11 @@
       "name": "Andrés",
       "firstLastName": "Cabrera",
       "secondLastName": "Reyes"
-    }
+    },
+    "history": [
+      { "year": 1962, "title": "Origen deportivo", "description": "Alpine desarrolla el A110 como un cupé ligero de competición con motor trasero." },
+      { "year": 1977, "title": "Fin del modelo original", "description": "La producción del A110 original termina después de su exitosa trayectoria deportiva." }
+    ]
   },
   {
     "id": 20,
@@ -277,6 +353,10 @@
       "name": "Carla",
       "firstLastName": "Medina",
       "secondLastName": "Santos"
-    }
+    },
+    "history": [
+      { "year": 1973, "title": "Versión Turbo", "description": "BMW presenta el 2002 Turbo, el primer modelo de serie turboalimentado de Alemania." },
+      { "year": 1974, "title": "Producción limitada", "description": "El modelo concluye su corta fabricación tras convertirse en un clásico deportivo de BMW." }
+    ]
   }
 ]

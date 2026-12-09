@@ -11,12 +11,19 @@ export interface Vehicle {
   cc:number;
   cv:number;
   driver:Driver;
+  history?:VehicleHistory[];
 };
 
 export interface Driver {
   name:string;
   firstLastName:string;
   secondLastName:string;
+}
+
+export interface VehicleHistory {
+  year:number;
+  title:string;
+  description:string;
 }
 
 @Service()
@@ -72,6 +79,7 @@ export class VehiclesService {
         vehicle.driver.name = vehicleData.driver.name;
         vehicle.driver.firstLastName = vehicleData.driver.firstLastName;
         vehicle.driver.secondLastName = vehicleData.driver.secondLastName ?? '';
+        vehicle.history = vehicleData.history ?? vehicle.history ?? [];
         return;
       }
     }
@@ -88,7 +96,8 @@ export class VehiclesService {
         name: vehicleData.driver.name,
         firstLastName: vehicleData.driver.firstLastName,
         secondLastName: vehicleData.driver.secondLastName ?? ''
-      }
+      },
+      history: vehicleData.history ?? []
     };
     this._vehicles().push(newVehicle);
   }

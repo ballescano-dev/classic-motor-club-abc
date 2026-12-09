@@ -42,7 +42,8 @@ export class Registration {
         name: String(values.get('firstName')),
         firstLastName: String(values.get('firstLastName')),
         secondLastName: String(values.get('secondLastName')),
-      }
+      },
+      history: []
     };
     console.log(vehileData);
     this.service.updateVehiclesList(vehileData);
