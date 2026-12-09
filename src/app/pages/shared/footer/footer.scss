@@ -1,31 +1,63 @@
 @use './../../../../variables' as *;
 
 :host {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   align-items: center;
+  justify-content: space-between;
+  gap: 20px;
   width: 100%;
 }
 
-#footer-info,
-#footer-links {
-  width: 50%;
+div#footer-info, nav#footer-links {
+  width: 100%;
 }
 
-#footer-links nav {
-  display: flex;
-  justify-content: flex-end;
+nav#footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, 150px);
+  grid-template-rows: minmax(44px, 1fr);
+  justify-content: end;
+  align-items: center;
   gap: $gutter-lg;
+
+  > a {
+    text-decoration: none;
+    text-align: center;
+    color: $inverse-surface;
+    font-weight: bold;
+    padding: 0.5rem;
+    border-radius: 10px;
+    transition: 0.3s;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
 }
 
-nav > a {
-  text-decoration: none;
-  color: $inverse-surface;
-  font-weight: bold;
-  padding: 0.5rem;
-  border-radius: 10px;
-  transition: 0.3s;
+@media (max-width: 1440px) {
+
 }
 
-nav > a:hover {
-  text-decoration: underline;
+@media (max-width: 768px) {
+  :host {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  div#footer-info, nav#footer-links {
+    text-align: center;
+  }
+
+  nav#footer-links {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 375px) {
+  nav#footer-links {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, 1fr);
+  }
 }
