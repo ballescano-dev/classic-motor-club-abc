@@ -6,27 +6,29 @@
   </h2>
   <button type="button" (click)="nextVehicle()">Siguiente vehículo</button>
 </aside>
-<section>
+<section id="container">
   <img src="./" alt="Imagen {{vehicle().brand}} {{vehicle().name}}">
-  <table>
-    <caption>Información detallada del vehículo</caption>
-    <thead>
-      <tr>
-        <th>Conductor</th>
-        <th>Año</th>
-        <th>Categoría</th>
-        <th>Potencia</th>
-        <th>Cilindrada</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>{{vehicle().driver.name}} {{vehicle().driver.firstLastName}} {{vehicle().driver.secondLastName}}</td>
-        <td>{{vehicle().year}}</td>
-        <td>{{vehicle().category}}</td>
-        <td>{{vehicle().cv}} CV</td>
-        <td>{{vehicle().cc}} cc</td>
-      </tr>
-    </tbody>
-  </table>
+  <section id="vehicle-info">
+    <h3>Información detallada del vehículo</h3>
+    <div class="vehicle-data">
+      <p class="title-data">Conductor</p>
+      <p>{{vehicle().driver.name}} {{vehicle().driver.firstLastName}} {{vehicle().driver.secondLastName}}</p>
+    </div>
+    <div class="vehicle-data">
+      <p class="title-data">Año</p>
+      <p>{{vehicle().year}}</p>
+    </div>
+    <div class="vehicle-data">
+      <p class="title-data">Categoría</p>
+      <p>{{vehicle().category}}</p>
+    </div>
+    <div class="vehicle-data">
+      <p class="title-data">Potencia</p>
+      <p>{{vehicle().cv}} CV</p>
+    </div>
+    <div class="vehicle-data">
+      <p class="title-data">Cilindrada</p>
+      <p>{{vehicle().cc}} cc</p>
+    </div>
+  </section>
 </section>

@@ -53,3 +53,15 @@ section#route-stops > ol > li > button {
     padding-left: 1rem;
   }
 }
+
+@media (max-width: 768px) {
+  section#route-stops > ol {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 375px) {
+  section#route-stops > ol {
+    grid-template-columns: 1fr;
+  }
+}

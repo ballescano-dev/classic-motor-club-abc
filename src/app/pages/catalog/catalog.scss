@@ -64,3 +64,15 @@ ol > li > a > div {
     font-style: italic;
   }
 }
+
+@media (max-width: 768px) {
+  ol {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 375px) {
+  ol {
+    grid-template-columns: 1fr;
+  }
+}

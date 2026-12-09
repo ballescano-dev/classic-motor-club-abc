@@ -102,3 +102,35 @@ section > form div.input-group {
     color: $surface;
   }
 }
+
+@media (max-width: 768px), (max-width: 375px) {
+  section > form {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, 1fr) repeat(2, 50px);
+
+    > fieldset:first-of-type {
+      grid-row: 1/2;
+    }
+
+    > fieldset:last-of-type {
+      grid-row: 2/3;
+    }
+
+    input[type='submit'] {
+      grid-row: 3/4;
+    }
+
+    input[type='reset'] {
+      grid-row: 4/5;
+    }
+  }
+}
+
+@media (max-width: 375px) {
+  section > form > fieldset > div {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: start;
+  }
+}

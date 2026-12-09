@@ -1,7 +1,7 @@
 @use './../../../variables' as *;
 
 section#front-container {
-  padding: 0;
+  padding: 0 2rem;
   width: 100%;
   height: 600px;
   background-image: linear-gradient(to right, $primary-container 0%, transparent 150%), url('/img/old_cars.webp');
@@ -10,20 +10,13 @@ section#front-container {
   background-repeat: no-repeat;
   color: $on-primary;
   display: flex;
-  align-items: center;
-}
-
-#front-container > div {
-  width: 50%;
-  height: 50%;
-  display: flex;
   flex-direction: column;
+  align-items: start;
   justify-content: center;
-  padding: 1rem 1rem 1rem 5rem;
-  gap: 1.5rem;
+  gap: 20px;
 }
 
-#front-container span {
+section#front-container > span {
   font-family: $font-mono;
   text-transform: uppercase;
   background-color: $tertiary;
@@ -32,32 +25,37 @@ section#front-container {
   border-radius: 10px;
 }
 
-#front-container h1 {
+section#front-container > h1 {
   font-family: $font-editorial;
 }
 
-#front-container > div div {
+section#front-container > div {
   margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, 200px);
+  // grid-template-rows: 50px;
+  gap: 20px;
+
 }
 
-#front-container > div div a {
-  margin-right: 1rem;
-  padding:0.71rem 2rem;
+section#front-container > div > a {
+  text-align: center;
+  padding: 0.7rem;
   border-radius: 10px;
   text-decoration: none;
   transition: 0.3s;
 }
 
-#front-container > div div > a:first-child {
+section#front-container > div > a:first-child {
   color: $on-primary;
   background-color: $on-secondary-container;
 }
 
-#front-container > div div > a:last-child {
+section#front-container > div > a:last-child {
   color: $on-surface;
   background-color: $background;
 }
 
-#front-container > div div > a:hover {
+section#front-container > div > a:hover {
   filter: brightness(0.85);
 }

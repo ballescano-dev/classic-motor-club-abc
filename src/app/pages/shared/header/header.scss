@@ -1,40 +1,82 @@
 @use './../../../../variables' as *;
 
 :host {
-  display: flex;
+  background-color: $on-primary;
+  display: grid;
+  grid-template-columns: minmax(100px, 300px) 1fr;
   align-items: center;
-  width: 100%;
+  justify-content: space-between;
   height: 100%;
 }
 
-div#logo-container {
-  display: flex;
-  align-items: center;
-  width: 25%;
-}
+// div#logo-container {
+//   display: flex;
+//   align-items: center;
+//   width: 25%;
+// }
 
 nav {
-  display: flex;
-  flex: 1;
+  grid-column: 2/3;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
   justify-content: center;
-  gap: 2rem;
+  align-items: center;
+  gap: 20px;
+
+  > a {
+    text-decoration: none;
+    text-align: center;
+    color: $inverse-surface;
+    font-weight: bold;
+    padding: 0.5rem;
+    border-radius: 10px;
+    transition: 0.3s;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &.active {
+      background-color: $on-primary-container;
+      color: $surface;
+    }
+  }
 }
 
-nav > a {
-  text-decoration: none;
-  color: $inverse-surface;
-  font-weight: bold;
-  padding: 0.5rem;
-  border-radius: 10px;
-  transition: 0.3s;
+@media (max-width: 768px) {
+  :host {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, 1fr);
+    height: calc($header-height + 40px);
+  }
+
+  img {
+    grid-column: 1/-1;
+    grid-row: 1/2;
+    margin: 0 auto;
+  }
+
+  nav {
+    grid-column: 1/-1;
+    grid-row: 2/3;
+  }
 }
 
-nav > a:hover {
-  text-decoration: underline;
-}
+@media (max-width: 375px) {
+  :host {
+    grid-template-columns: 1fr;
+    grid-template-rows: 200px 500px;
+    height: calc($header-height + 80px);
+  }
 
-nav > a.active {
-  color: $on-surface;
-  background-color: $on-primary-container;
-  color: $surface;
+  img {
+    background-color: red;
+  }
+
+  nav {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(5, 100px);
+  }
+
+
 }
