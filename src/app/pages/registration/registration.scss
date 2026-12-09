@@ -15,7 +15,7 @@ section > form {
   }
 
   > div#form-control-input {
-    grid-column: 1 / -1;
+    grid-column: 1/-1;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: minmax(44px, auto);
@@ -106,7 +106,7 @@ section > form div.input-group {
 @media (max-width: 768px), (max-width: 375px) {
   section > form {
     grid-template-columns: 1fr;
-    grid-template-rows: repeat(2, 1fr) repeat(2, 50px);
+    grid-template-rows: repeat(2, 1fr) 50px;
 
     > fieldset:first-of-type {
       grid-row: 1/2;
