@@ -33,20 +33,22 @@
   </section>
 </section>
 <section id="vehicle-history">
-  <h3>Historial del vehículo</h3>
-  @if (vehicle().history?.length) {
-    <ol>
-      @for (event of vehicle().history; track event.year + event.title) {
-        <li>
-          <time>{{event.year}}</time>
-          <div>
-            <h4>{{event.title}}</h4>
-            <p>{{event.description}}</p>
-          </div>
-        </li>
-      }
-    </ol>
-  } @else {
-    <p>No hay un historial registrado para este vehículo.</p>
-  }
+  <details>
+    <summary>Historial del vehículo</summary>
+    @if (vehicle().history?.length) {
+      <ol>
+        @for (event of vehicle().history; track event.year + event.title) {
+          <li>
+            <time>{{event.year}}</time>
+            <div>
+              <h4>{{event.title}}</h4>
+              <p>{{event.description}}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    } @else {
+      <p>No hay un historial registrado para este vehículo.</p>
+    }
+  </details>
 </section>
