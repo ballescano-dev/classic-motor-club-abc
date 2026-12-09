@@ -1,14 +1,21 @@
-<!-- <div id="logo-container"> -->
 <img src="./" alt="logo">
-  <!-- <div id="logo-text">
-    <p>Classic Motor Club</p>
-    <small>I EDICIÓN</small>
-  </div> -->
-<!-- </div> -->
-<nav>
-  <a routerLink="/inicio" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Inicio</a>
-  <a routerLink="/catalogo-vehiculos" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Catálogo de vehículos</a>
-  <a routerLink="/itinerario" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Itinerario</a>
-  <a routerLink="/inscripcion" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Inscripción</a>
-  <a routerLink="/guia-estilo" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Guía de estilo</a>
+<button
+  class="menu-toggle"
+  type="button"
+  [attr.aria-expanded]="menuOpen()"
+  aria-controls="primary-navigation"
+  [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'"
+  (click)="toggleMenu()"
+  (keydown.escape)="closeMenu()"
+>
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+<nav id="primary-navigation" [class.menu-open]="menuOpen()" aria-label="Navegación principal" (keydown.escape)="closeMenu()">
+  <a routerLink="/inicio" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">Inicio</a>
+  <a routerLink="/catalogo-vehiculos" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">Catálogo de vehículos</a>
+  <a routerLink="/itinerario" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">Itinerario</a>
+  <a routerLink="/inscripcion" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">Inscripción</a>
+  <a routerLink="/guia-estilo" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">Guía de estilo</a>
 </nav>

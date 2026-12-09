@@ -38,28 +38,14 @@ footer {
 
 @media (max-width: 768px) {
   header {
-    height: calc($header-height + 40px);
+    height: $header-height;
   }
 
   main {
-    padding-top: calc($header-height + 40px);
+    padding-top: $header-height;
   }
 
   main:has(app-home) {
-    padding: calc($header-height + 40px) 0 0 0;
-  }
-}
-
-@media (max-width: 375px) {
-  header {
-    height: calc($header-height + 80px);
-  }
-
-  main {
-    padding-top: calc($header-height + 80px);
-  }
-
-  main:has(app-home) {
-    padding-top: calc($header-height + 80px);
+    padding: $header-height 0 0 0;
   }
 }

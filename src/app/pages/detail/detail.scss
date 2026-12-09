@@ -7,11 +7,23 @@
 }
 
 a {
-  text-decoration: underline;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
   color: $surface;
   background-color: $inverse-surface;
   padding: 1rem;
   border-radius: $radius-lg;
+
+  &:hover {
+    background-color: $primary-container;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 3px;
+  }
 }
 
 aside {
@@ -161,6 +173,27 @@ section#vehicle-history {
 }
 
 @media (max-width: 768px) {
+  aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+
+    > button {
+      min-width: 0;
+      min-height: 44px;
+      padding: 0.65rem 0.5rem;
+      grid-row: 2;
+    }
+
+    > h2 {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      font-size: clamp(1.2rem, 5vw, 1.6rem);
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+  }
+
   section#container {
     grid-template-columns: 1fr;
     gap: 1.25rem;
@@ -182,21 +215,13 @@ section#vehicle-history {
     grid-template-columns: 1fr;
   }
 
-  aside {
-    grid-template-columns: 1fr;
-    grid-template-rows: 50px 200px 50px;
-    text-align: center;
+  section#vehicle-history ol > li {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.75rem;
 
-    > button:first-of-type {
-      grid-row: 1/2;
-    }
-
-    > button:last-of-type {
-      grid-row: -2/-1;
-    }
-
-    > h2 {
-      grid-row: 2/3;
+    > time {
+      text-align: left;
     }
   }
 }

@@ -7,13 +7,12 @@
   align-items: center;
   justify-content: space-between;
   height: 100%;
+  width: 100%;
 }
 
-// div#logo-container {
-//   display: flex;
-//   align-items: center;
-//   width: 25%;
-// }
+.menu-toggle {
+  display: none;
+}
 
 nav {
   grid-column: 2/3;
@@ -45,33 +44,61 @@ nav {
 
 @media (max-width: 768px) {
   :host {
-    grid-template-columns: 1fr;
-    grid-template-rows: repeat(2, 1fr);
-    height: calc($header-height + 40px);
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
   }
 
   img {
-    grid-column: 1/-1;
-    grid-row: 1/2;
-    margin: 0 auto;
+    max-width: 40%;
+    max-height: 48px;
+    object-fit: contain;
+  }
+
+  .menu-toggle {
+    display: grid;
+    gap: 5px;
+    padding: 0.65rem;
+    border: 1px solid $outline-variant;
+    border-radius: $radius-md;
+    background-color: $surface-lowest;
+    cursor: pointer;
+
+    > span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      border-radius: $radius-full;
+      background-color: $primary;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 3px;
+    }
   }
 
   nav {
-    grid-column: 1/-1;
-    grid-row: 2/3;
-  }
-}
-
-@media (max-width: 375px) {
-  :host {
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
     grid-template-columns: 1fr;
-    grid-template-rows: repeat(2, 1fr);
-    height: calc($header-height + 80px);
-  }
+    gap: 0.25rem;
+    padding: 0.5rem 1rem 1rem;
+    background-color: $on-primary;
+    box-shadow: 0 12px 20px rgba($shadow, 0.12);
 
-  nav {
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    gap: 4px;
+    &.menu-open {
+      display: grid;
+    }
+
+    > a {
+      padding: 0.75rem;
+      text-align: left;
+    }
   }
 }
