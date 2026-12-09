@@ -3,7 +3,7 @@
 :host {
   display: grid;
   grid-template-columns: 1fr;
-  grid-template-rows: 1fr $footer-height;
+  grid-template-rows: minmax(0, 1fr) auto;
   min-height: 100dvh;
 }
 
@@ -29,6 +29,8 @@ footer {
   width: 100%;
   grid-column: 1/-1;
   grid-row: 2/3;
+  min-height: $footer-height;
+  padding: 1rem;
   background-color: $on-primary;
   display: flex;
   align-items: center;
