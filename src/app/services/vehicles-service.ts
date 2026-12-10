@@ -46,10 +46,6 @@ export class VehiclesService {
             this._vehicles();
   }
 
-  getVehiclesByDecade(year:number):Vehicle[] {
-    return this._vehicles().filter(vehicle => (vehicle.year >= Number(year) && vehicle.year < Number(year)+10))
-  }
-
   getVehicleById(id:number):Vehicle|undefined {
     return this._vehicles().find(vehicle => vehicle.id === id);
   }
