@@ -3,11 +3,22 @@
 :host {
   background-color: $on-primary;
   display: grid;
-  grid-template-columns: minmax(100px, 300px) 1fr;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
+  gap: 1.5rem;
   height: 100%;
   width: 100%;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  max-height: 5rem;
+  object-fit: contain;
+  object-position: left center;
+  border-radius: $radius-default;
 }
 
 .menu-toggle {
@@ -51,9 +62,8 @@ nav {
   }
 
   img {
-    max-width: 40%;
+    width: min(45%, 220px);
     max-height: 48px;
-    object-fit: contain;
   }
 
   .menu-toggle {

@@ -1,10 +1,7 @@
-<img src="./" alt="logo">
+<img src="/img/logo.webp" alt="logo">
 <button
   class="menu-toggle"
   type="button"
-  [attr.aria-expanded]="menuOpen()"
-  aria-controls="primary-navigation"
-  [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'"
   (click)="toggleMenu()"
   (keydown.escape)="closeMenu()"
 >
@@ -12,7 +9,7 @@
   <span></span>
   <span></span>
 </button>
-<nav id="primary-navigation" [class.menu-open]="menuOpen()" aria-label="Navegación principal" (keydown.escape)="closeMenu()">
+<nav id="primary-navigation" [class.menu-open]="menuOpen()" (keydown.escape)="closeMenu()">
   <a routerLink="/inicio" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">Inicio</a>
   <a routerLink="/catalogo-vehiculos" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">Catálogo de vehículos</a>
   <a routerLink="/itinerario" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">Itinerario</a>

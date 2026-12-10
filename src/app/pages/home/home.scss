@@ -113,9 +113,9 @@ section#vehicles-container ol {
   }
 }
 
-img {
-  // width: 100%;
-  // background-color: red;
+ol > li > a > img {
+  max-width: 100%;
+  object-fit: cover;
   border-radius: $radius-default;
   margin-bottom: 1rem;
 }
