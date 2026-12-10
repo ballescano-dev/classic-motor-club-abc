@@ -7,18 +7,11 @@
 }
 
 .detail__back-link {
+  margin-top: 1rem;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  text-decoration: none;
-  color: $surface;
-  background-color: $inverse-surface;
-  padding: 1rem;
+  color: $on-surface;
   border-radius: $radius-lg;
-
-  &:hover {
-    background-color: $primary-container;
-  }
 
   &:focus-visible {
     outline: 2px solid $primary;
