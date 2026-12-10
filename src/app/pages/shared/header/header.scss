@@ -28,17 +28,17 @@
 .site-header__navigation {
   grid-column: 2/3;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, auto);
   justify-content: center;
   align-items: center;
-  gap: 20px;
+  gap: 30px;
 
   > .site-header__link {
     text-decoration: none;
     text-align: center;
     color: $inverse-surface;
     font-weight: bold;
-    padding: 0.5rem;
+    padding: 5px;
     border-radius: 10px;
     transition: 0.3s;
 
