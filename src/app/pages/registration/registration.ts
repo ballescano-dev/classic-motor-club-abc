@@ -39,6 +39,7 @@ export class Registration {
       cv: Number(values.get('vehicleCv')),
       year: Number(values.get('vehicleYear')),
       name: String(values.get('vehicleName')),
+      imageUrl: '',
       driver: {
         name: String(values.get('firstName')),
         firstLastName: String(values.get('firstLastName')),

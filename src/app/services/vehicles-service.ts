@@ -10,6 +10,7 @@ export interface Vehicle {
   category:string;
   cc:number;
   cv:number;
+  imageUrl:string;
   driver:Driver;
   history?:VehicleHistory[];
 };
@@ -72,6 +73,7 @@ export class VehiclesService {
         vehicle.cv = vehicleData.cv;
         vehicle.name = vehicleData.name;
         vehicle.year = vehicleData.year;
+        vehicle.imageUrl = vehicleData.imageUrl;
         vehicle.driver.name = vehicleData.driver.name;
         vehicle.driver.firstLastName = vehicleData.driver.firstLastName;
         vehicle.driver.secondLastName = vehicleData.driver.secondLastName ?? '';
@@ -88,6 +90,7 @@ export class VehiclesService {
       cv: vehicleData.cv,
       name: vehicleData.name,
       year: vehicleData.year,
+      imageUrl: vehicleData.imageUrl,
       driver: {
         name: vehicleData.driver.name,
         firstLastName: vehicleData.driver.firstLastName,

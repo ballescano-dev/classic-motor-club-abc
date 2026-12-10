@@ -15,7 +15,7 @@
   @for (vehicle of vehiclesList(); track vehicle.id) {
     <li>
       <a [routerLink]="['/catalogo-vehiculos', vehicle.id]">
-        <img src="./" alt="Imagen {{vehicle.brand}} {{vehicle.name}}">
+        <img src="{{vehicle.imageUrl}}" alt="Imagen {{vehicle.brand}} {{vehicle.name}}">
         <div>
           <p>{{vehicle.brand}} {{vehicle.name}}</p>
           <small>{{vehicle.driver.name}} {{vehicle.driver.firstLastName}} {{vehicle.driver.secondLastName}}</small>
