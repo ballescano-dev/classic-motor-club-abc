@@ -1,6 +1,6 @@
 @use './../../../variables' as *;
 
-section > form {
+.registration > .registration__form {
   margin-top: 3rem;
   padding: 1.5rem;
   border: 1px solid $outline-variant;
@@ -10,18 +10,18 @@ section > form {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 
-  div.input-group:has(:required) > label::after {
+  .registration__field:has(:required) > .registration__label::after {
     content: ' *';
   }
 
-  > div#form-control-input {
+  > .registration__actions {
     grid-column: 1/-1;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: minmax(44px, auto);
     gap: 20px;
 
-    > input {
+    > .registration__button {
       grid-row: 1/2;
       cursor: pointer;
       width: 90%;
@@ -33,20 +33,20 @@ section > form {
       border: none;
     }
 
-    > input[type='submit'] {
+    > .registration__button--submit {
       grid-column: 1/2;
       background-color: $on-surface;
       color: $surface;
     }
 
-    > input[type='reset'] {
+    > .registration__button--reset {
       grid-column: 2/3;
       color: $error;
     }
   }
 }
 
-section > form > fieldset {
+.registration__form > .registration__section {
   min-width: 0;
   padding: 0.75rem 1rem 1rem;
   border: 1px solid $outline-variant;
@@ -56,7 +56,7 @@ section > form > fieldset {
   flex-direction: column;
   // gap: 2px;
 
-  legend {
+  .registration__legend {
     text-transform: uppercase;
     font-weight: bold;
     font-family: $font-editorial;
@@ -66,46 +66,46 @@ section > form > fieldset {
   }
 }
 
-section > form div.input-group {
+.registration__form .registration__field {
   margin: 0.7rem 0;
   display: grid;
   grid-template-columns: 200px 1fr;
   grid-template-rows: 25px;
   align-items: center;
 
-  .number-control {
+  .registration__number-control {
     display: flex;
     gap: 5px;
 
-    input {
+    .registration__input {
       min-width: 25%;
       width: 100%;
       text-align: center;
     }
 
-    input[type='number']::-webkit-outer-spin-button,
-    input[type='number']::-webkit-inner-spin-button {
+    .registration__input[type='number']::-webkit-outer-spin-button,
+    .registration__input[type='number']::-webkit-inner-spin-button {
       -webkit-appearance: none;
       margin: 0;
     }
 
-    button {
+    .registration__stepper {
       padding: 0.25rem;
       width: 50px;
     }
   }
 
-  input, > select, option {
+  .registration__input, .registration__option {
     padding: 0.3rem;
     font-family: $font-ui;
   }
 
-  option:checked {
+  .registration__option:checked {
     background-color: $on-primary-container;
     color: $surface;
   }
 
-  div#drop-zone {
+  .registration__drop-zone {
     border: 1px solid $outline;
     text-align: center;
     cursor: pointer;
@@ -114,28 +114,28 @@ section > form div.input-group {
 }
 
 @media (max-width: 975px) {
-  section > form {
+  .registration > .registration__form {
     grid-template-columns: 1fr;
     grid-template-rows: repeat(2, 1fr) 50px;
 
-    > fieldset:first-of-type {
+    > .registration__section:first-of-type {
       grid-row: 1/2;
     }
 
-    > fieldset:last-of-type {
+    > .registration__section:last-of-type {
       grid-row: 2/3;
     }
 
-    input[type='submit'] {
+    .registration__button--submit {
       grid-row: 3/4;
     }
 
-    input[type='reset'] {
+    .registration__button--reset {
       grid-row: 4/5;
     }
   }
 
-  section > form > fieldset div.input-group {
+  .registration__form > .registration__section .registration__field {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto;
     row-gap: 0.5rem;

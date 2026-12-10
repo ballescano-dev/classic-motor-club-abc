@@ -1,38 +1,38 @@
-<section id="front-container">
-  <span>
+<section class="home__hero">
+  <span class="home__event-details">
     <p>17 diciembre 2026</p>
     <p>Isla de San Miguel, Azores (Portugal)</p>
   </span>
   <h1>I Edición Rally & Concentración Histórica</h1>
   <p>Recorre la bella isla de San Miguel en Portugal. Durante 217 kilómetros recorreremos paisajes espectaculares, y disfrutaremos de una comida excepcional en Furnas.</p>
-  <div>
-    <a routerLink="/catalogo-vehiculos">Explorar catálogo</a>
-    <a routerLink="/itinerario">Consultar programa</a>
+  <div class="home__actions">
+    <a class="home__action home__action--primary" routerLink="/catalogo-vehiculos">Explorar catálogo</a>
+    <a class="home__action home__action--secondary" routerLink="/itinerario">Consultar programa</a>
   </div>
 </section>
-<section id="grid-container">
-  <section id="vehicles-container">
+<section class="home__content">
+  <section class="home__featured-vehicles">
     <h2>Vehículos destacados</h2>
-    <ol>
-      <li>
-        <a [routerLink]="['/catalogo-vehiculos', vehicles()[11].id]">
-          <img src="{{vehicles()[11].imageUrl}}" alt="Imagen {{vehicles()[11].brand}} {{vehicles()[11].name}}">
+    <ol class="home__vehicle-list">
+      <li class="home__vehicle-card">
+        <a class="home__vehicle-link" [routerLink]="['/catalogo-vehiculos', vehicles()[11].id]">
+          <img class="home__vehicle-image" src="{{vehicles()[11].imageUrl}}" alt="Imagen {{vehicles()[11].brand}} {{vehicles()[11].name}}">
           <p>{{vehicles()[11].brand}} {{vehicles()[11].name}}</p>
         </a>
       </li>
-      <li>
-        <a [routerLink]="['/catalogo-vehiculos', vehicles()[18].id]">
-          <img src="{{vehicles()[18].imageUrl}}" alt="Imagen {{vehicles()[18].brand}} {{vehicles()[18].name}}">
+      <li class="home__vehicle-card">
+        <a class="home__vehicle-link" [routerLink]="['/catalogo-vehiculos', vehicles()[18].id]">
+          <img class="home__vehicle-image" src="{{vehicles()[18].imageUrl}}" alt="Imagen {{vehicles()[18].brand}} {{vehicles()[18].name}}">
           <p>{{vehicles()[18].brand}} {{vehicles()[18].name}}</p>
         </a>
       </li>
     </ol>
   </section>
-  <section id="location-container">
-    <div>
+  <section class="home__location">
+    <div class="home__location-heading">
       <h2>Punto de encuentro</h2>
       <p>Te esperamos a las 8:30 a.m.</p>
     </div>
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3154.735444277523!2d-25.712959823696817!3d37.749350313623246!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xb432afa9de903f9%3A0x5eeb91deb9d21d7!2sAeropuerto%20de%20Ponta%20Delgada%20-%20Jo%C3%A3o%20Paulo%20II!5e0!3m2!1ses!2ses!4v1796833210497!5m2!1ses!2ses" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <iframe class="home__map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3154.735444277523!2d-25.712959823696817!3d37.749350313623246!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xb432afa9de903f9%3A0x5eeb91deb9d21d7!2sAeropuerto%20de%20Ponta%20Delgada%20-%20Jo%C3%A3o%20Paulo%20II!5e0!3m2!1ses!2ses!4v1796833210497!5m2!1ses!2ses" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </section>
 </section>

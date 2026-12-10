@@ -1,6 +1,6 @@
 @use './../../../variables' as *;
 
-div#map {
+.itinerary__map {
   width: 100%;
   height: 50dvh;
   margin: 1rem auto;
@@ -11,7 +11,7 @@ div#map {
   display: none;
 }
 
-section#route-stops > ol {
+.itinerary__stops > .itinerary__stop-list {
   list-style: none;
   padding-left: 0;
   margin-top: 1rem;
@@ -20,7 +20,7 @@ section#route-stops > ol {
   grid-template-columns: repeat(3, 1fr);
   grid-auto-rows: minmax(60px, auto);
 
-  > li {
+  > .itinerary__stop {
     background-color: $primary-container;
     color: $surface;
     display: flex;
@@ -33,7 +33,7 @@ section#route-stops > ol {
   }
 }
 
-section#route-stops > ol > li > button {
+.itinerary__stop-button {
   border-radius: 100px;
   flex: 1;
   min-height: 60px;
@@ -47,25 +47,25 @@ section#route-stops > ol > li > button {
   text-align: left;
   cursor: pointer;
 
-  > span {
+  > .itinerary__stop-number {
     font-family: $font-mono;
     padding-right: 1rem;
     border-right: 1px dashed $surface;
   }
 
-  > div {
+  > .itinerary__stop-details {
     padding-left: 1rem;
   }
 }
 
 @media (max-width: 768px) {
-  section#route-stops > ol {
+  .itinerary__stops > .itinerary__stop-list {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 375px) {
-  section#route-stops > ol {
+  .itinerary__stops > .itinerary__stop-list {
     grid-template-columns: 1fr;
   }
 }

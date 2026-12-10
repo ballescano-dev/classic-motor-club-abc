@@ -4,6 +4,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 @Component({
   imports: [RouterLink, RouterLinkActive],
   selector: 'app-header',
+  host: { class: 'site-header' },
   styleUrl: './header.scss',
   templateUrl: './header.html',
 })

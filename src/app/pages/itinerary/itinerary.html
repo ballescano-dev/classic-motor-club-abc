@@ -1,14 +1,14 @@
-<section>
-  <h2>Recorrido</h2>
-  <div id="map"></div>
-  <section id="route-stops">
+<section class="itinerary">
+  <h2 class="itinerary__title">Recorrido</h2>
+  <div id="map" class="itinerary__map"></div>
+  <section class="itinerary__stops">
     <h3>Paradas</h3>
-    <ol>
+    <ol class="itinerary__stop-list">
       @for (route of routeStops(); track $index) {
-        <li>
-          <button type="button" (click)="focusStop(route)">
-            <span>{{$index+1}}.ª</span>
-            <div>
+        <li class="itinerary__stop">
+          <button class="itinerary__stop-button" type="button" (click)="focusStop(route)">
+            <span class="itinerary__stop-number">{{$index+1}}.ª</span>
+            <div class="itinerary__stop-details">
               <h4>{{route.placeName}}</h4>
               <p>{{route.description}}</p>
             </div>

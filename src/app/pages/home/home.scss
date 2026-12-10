@@ -1,6 +1,6 @@
 @use './../../../variables' as *;
 
-section#front-container {
+.home__hero {
   padding: 0 1rem;
   margin-top: 0;
   width: 100%;
@@ -18,7 +18,7 @@ section#front-container {
   gap: 20px;
 }
 
-section#front-container > span {
+.home__event-details {
   font-family: $font-mono;
   text-transform: uppercase;
   background-color: $tertiary;
@@ -27,7 +27,7 @@ section#front-container > span {
   border-radius: 10px;
 }
 
-section#front-container > div {
+.home__actions {
   margin: 1rem auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 200px));
@@ -35,7 +35,7 @@ section#front-container > div {
   gap: 20px;
 }
 
-section#front-container > div > a {
+.home__action {
   text-align: center;
   padding: 0.7rem;
   border-radius: 10px;
@@ -43,21 +43,21 @@ section#front-container > div > a {
   transition: 0.3s;
 }
 
-section#front-container > div > a:first-child {
+.home__action--primary {
   color: $on-primary;
   background-color: $on-secondary-container;
 }
 
-section#front-container > div > a:last-child {
+.home__action--secondary {
   color: $on-surface;
   background-color: $background;
 }
 
-section#front-container > div > a:hover {
+.home__action:hover {
   filter: brightness(0.85);
 }
 
-section#grid-container {
+.home__content {
   padding: 1rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -66,20 +66,20 @@ section#grid-container {
   gap: 20px;
   text-align: center;
 
-  > section#vehicles-container {
+  > .home__featured-vehicles {
     grid-column: 1/2;
   }
 
-  > section#location-container {
+  > .home__location {
     grid-column: 2/3;
 
-    > div {
+    > .home__location-heading {
       margin-bottom: 1rem;
     }
   }
 }
 
-section#vehicles-container ol {
+.home__vehicle-list {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -87,7 +87,7 @@ section#vehicles-container ol {
   gap: 30px;
   margin-top: 1rem;
 
-  > li {
+  > .home__vehicle-card {
     width: 100%;
     height: 100%;
     border: 1px solid $outline-variant;
@@ -97,7 +97,7 @@ section#vehicles-container ol {
     padding: 0.5rem;
     transition: 0.3s;
 
-    > a {
+    > .home__vehicle-link {
       text-decoration: none;
       color: $primary;
       width: 100%;
@@ -107,39 +107,29 @@ section#vehicles-container ol {
   }
 }
 
-ol > li > a > img {
+.home__vehicle-image {
   max-width: 100%;
   object-fit: cover;
   border-radius: $radius-default;
   margin-bottom: 1rem;
 }
 
-ol > li > a > div {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-
-  small {
-    font-style: italic;
-  }
-}
-
 @media (max-width: 768px) {
-  section#grid-container {
+  .home__content {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: repeat(2, auto);
 
-    > section#vehicles-container {
+    > .home__featured-vehicles {
       grid-row: 1/2;
       grid-column: 1/-1;
 
-      ol {
+      .home__vehicle-list {
         grid-template-rows: repeat(2, auto);
         grid-template-columns: minmax(0, 1fr);
       }
     }
 
-    > section#location-container {
+    > .home__location {
       grid-row: 2/3;
       grid-column: 1/-1;
     }
@@ -147,7 +137,7 @@ ol > li > a > div {
 }
 
 @media (max-width: 480px) {
-  section#front-container > div {
+  .home__actions {
     grid-template-columns: minmax(0, 1fr);
   }
 }

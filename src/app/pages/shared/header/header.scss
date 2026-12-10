@@ -12,7 +12,7 @@
   box-sizing: border-box;
 }
 
-img {
+.site-header__logo {
   display: block;
   max-width: 100%;
   max-height: 5rem;
@@ -21,11 +21,11 @@ img {
   border-radius: $radius-default;
 }
 
-.menu-toggle {
+.site-header__menu-toggle {
   display: none;
 }
 
-nav {
+.site-header__navigation {
   grid-column: 2/3;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -33,7 +33,7 @@ nav {
   align-items: center;
   gap: 20px;
 
-  > a {
+  > .site-header__link {
     text-decoration: none;
     text-align: center;
     color: $inverse-surface;
@@ -46,7 +46,7 @@ nav {
       text-decoration: underline;
     }
 
-    &.active {
+    &.site-header__link--active {
       background-color: $on-primary-container;
       color: $surface;
     }
@@ -61,12 +61,12 @@ nav {
     padding: 0 1rem;
   }
 
-  img {
+  .site-header__logo {
     width: min(45%, 220px);
     max-height: 48px;
   }
 
-  .menu-toggle {
+  .site-header__menu-toggle {
     display: grid;
     gap: 5px;
     padding: 0.65rem;
@@ -75,7 +75,7 @@ nav {
     background-color: $surface-lowest;
     cursor: pointer;
 
-    > span {
+    > .site-header__menu-icon {
       display: block;
       width: 24px;
       height: 2px;
@@ -89,7 +89,7 @@ nav {
     }
   }
 
-  nav {
+  .site-header__navigation {
     position: absolute;
     z-index: 1;
     top: 100%;
@@ -102,11 +102,11 @@ nav {
     background-color: $on-primary;
     box-shadow: 0 12px 20px rgba($shadow, 0.12);
 
-    &.menu-open {
+    &.site-header__navigation--open {
       display: grid;
     }
 
-    > a {
+    > .site-header__link {
       padding: 0.75rem;
       text-align: left;
     }

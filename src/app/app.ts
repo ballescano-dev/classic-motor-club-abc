@@ -6,6 +6,7 @@ import { Footer } from './pages/shared/footer/footer';
 @Component({
   imports: [RouterOutlet, Header, Footer],
   selector: 'app-root',
+  host: { class: 'app-shell' },
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })

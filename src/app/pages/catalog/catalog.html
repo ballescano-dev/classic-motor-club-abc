@@ -1,26 +1,28 @@
-<h2>Participantes</h2>
-<div class="catalog-filters">
-  <nav class="category-filters" aria-label="Filtrar por categoría">
-    <a routerLink="/catalogo-vehiculos" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Todos</a>
+<section class="catalog">
+<h2 class="catalog__title">Participantes</h2>
+<div class="catalog__filters">
+  <nav class="catalog__categories" aria-label="Filtrar por categoría">
+    <a class="catalog__category" routerLink="/catalogo-vehiculos" routerLinkActive="catalog__category--active" [routerLinkActiveOptions]="{exact:true}">Todos</a>
     @for (category of categories(); track $index) {
-      <a routerLink="/catalogo-vehiculos" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" [queryParams]="{categoria: category}">{{category.slice(0,1).toUpperCase()}}{{category.slice(1).toLowerCase()}}</a>
+      <a class="catalog__category" routerLink="/catalogo-vehiculos" routerLinkActive="catalog__category--active" [routerLinkActiveOptions]="{exact:true}" [queryParams]="{categoria: category}">{{category.slice(0,1).toUpperCase()}}{{category.slice(1).toLowerCase()}}</a>
     }
   </nav>
-  <form class="catalog-search" action="">
-    <label for="search">Buscar</label>
-    <input type="search" name="search" id="search" placeholder="Marca, modelo o participante" (input)="searchVehicle($event)"/>
+  <form class="catalog__search" action="">
+    <label class="catalog__search-label" for="search">Buscar</label>
+    <input class="catalog__search-input" type="search" name="search" id="search" placeholder="Marca, modelo o participante" (input)="searchVehicle($event)"/>
   </form>
 </div>
-<ol>
+<ol class="catalog__vehicle-list">
   @for (vehicle of vehiclesList(); track vehicle.id) {
-    <li>
-      <a [routerLink]="['/catalogo-vehiculos', vehicle.id]">
-        <img src="{{vehicle.imageUrl}}" alt="Imagen {{vehicle.brand}} {{vehicle.name}}">
-        <div>
-          <p>{{vehicle.brand}} {{vehicle.name}}</p>
-          <small>{{vehicle.driver.name}} {{vehicle.driver.firstLastName}} {{vehicle.driver.secondLastName}}</small>
+    <li class="catalog__vehicle-card">
+      <a class="catalog__vehicle-link" [routerLink]="['/catalogo-vehiculos', vehicle.id]">
+        <img class="catalog__vehicle-image" src="{{vehicle.imageUrl}}" alt="Imagen {{vehicle.brand}} {{vehicle.name}}">
+        <div class="catalog__vehicle-details">
+          <p class="catalog__vehicle-name">{{vehicle.brand}} {{vehicle.name}}</p>
+          <small class="catalog__vehicle-driver">{{vehicle.driver.name}} {{vehicle.driver.firstLastName}} {{vehicle.driver.secondLastName}}</small>
         </div>
       </a>
     </li>
   }
 </ol>
+</section>

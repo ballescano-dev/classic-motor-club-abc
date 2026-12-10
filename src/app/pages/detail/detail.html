@@ -1,46 +1,47 @@
-<a routerLink="/catalogo-vehiculos">Volver al catálogo</a>
-<aside>
-  <button type="button" (click)="previousVehicle()">Vehículo anterior</button>
-  <h2>
-    <span># {{vehicle().id}}</span> {{vehicle().brand}} {{vehicle().name}}
+<div class="detail">
+<a class="detail__back-link" routerLink="/catalogo-vehiculos">Volver al catálogo</a>
+<aside class="detail__navigation">
+  <button class="detail__button detail__button--previous" type="button" (click)="previousVehicle()">Vehículo anterior</button>
+  <h2 class="detail__heading">
+    <span class="detail__id"># {{vehicle().id}}</span> {{vehicle().brand}} {{vehicle().name}}
   </h2>
-  <button type="button" (click)="nextVehicle()">Siguiente vehículo</button>
+  <button class="detail__button detail__button--next" type="button" (click)="nextVehicle()">Siguiente vehículo</button>
 </aside>
-<section id="container">
-  <img src="{{vehicle().imageUrl}}" alt="Imagen {{vehicle().brand}} {{vehicle().name}}">
-  <section id="vehicle-info">
-    <h3>Información detallada del vehículo</h3>
-    <div class="vehicle-data">
-      <p class="title-data">Conductor</p>
-      <p>{{vehicle().driver.name}} {{vehicle().driver.firstLastName}} {{vehicle().driver.secondLastName}}</p>
+<section class="detail__content">
+  <img class="detail__image" src="{{vehicle().imageUrl}}" alt="Imagen {{vehicle().brand}} {{vehicle().name}}">
+  <section class="detail__info">
+    <h3 class="detail__info-heading">Información detallada del vehículo</h3>
+    <div class="detail__data">
+      <p class="detail__data-title">Conductor</p>
+      <p class="detail__data-value">{{vehicle().driver.name}} {{vehicle().driver.firstLastName}} {{vehicle().driver.secondLastName}}</p>
     </div>
-    <div class="vehicle-data">
-      <p class="title-data">Año</p>
-      <p>{{vehicle().year}}</p>
+    <div class="detail__data">
+      <p class="detail__data-title">Año</p>
+      <p class="detail__data-value">{{vehicle().year}}</p>
     </div>
-    <div class="vehicle-data">
-      <p class="title-data">Categoría</p>
-      <p>{{vehicle().category}}</p>
+    <div class="detail__data">
+      <p class="detail__data-title">Categoría</p>
+      <p class="detail__data-value">{{vehicle().category}}</p>
     </div>
-    <div class="vehicle-data">
-      <p class="title-data">Potencia</p>
-      <p>{{vehicle().cv}} CV</p>
+    <div class="detail__data">
+      <p class="detail__data-title">Potencia</p>
+      <p class="detail__data-value">{{vehicle().cv}} CV</p>
     </div>
-    <div class="vehicle-data">
-      <p class="title-data">Cilindrada</p>
-      <p>{{vehicle().cc}} cc</p>
+    <div class="detail__data">
+      <p class="detail__data-title">Cilindrada</p>
+      <p class="detail__data-value">{{vehicle().cc}} cc</p>
     </div>
   </section>
 </section>
-<section id="vehicle-history">
+<section class="detail__history">
   <details>
-    <summary>Historial del vehículo</summary>
+    <summary class="detail__history-summary">Historial del vehículo</summary>
     @if (vehicle().history?.length) {
-      <ol>
+      <ol class="detail__history-list">
         @for (event of vehicle().history; track event.year + event.title) {
-          <li>
-            <time>{{event.year}}</time>
-            <div>
+          <li class="detail__history-item">
+            <time class="detail__history-year">{{event.year}}</time>
+            <div class="detail__history-content">
               <h4>{{event.title}}</h4>
               <p>{{event.description}}</p>
             </div>
@@ -52,3 +53,4 @@
     }
   </details>
 </section>
+</div>

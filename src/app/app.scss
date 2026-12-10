@@ -7,7 +7,7 @@
   min-height: 100dvh;
 }
 
-header {
+.app-shell__header {
   position: fixed;
   z-index: 1000;
   width: 100%;
@@ -15,17 +15,17 @@ header {
   background-color: $on-primary;
 }
 
-main {
+.app-shell__main {
   grid-column: 1/-1;
   grid-row: 1/2;
   padding: $header-height 2rem 2rem 2rem;
 }
 
-main:has(app-home) {
+.app-shell__main:has(app-home) {
   padding: 0;
 }
 
-footer {
+.app-shell__footer {
   width: 100%;
   grid-column: 1/-1;
   grid-row: 2/3;
@@ -37,15 +37,15 @@ footer {
 }
 
 @media (max-width: 768px) {
-  header {
+  .app-shell__header {
     height: $header-height;
   }
 
-  main {
+  .app-shell__main {
     padding-top: $header-height;
   }
 
-  main:has(app-home) {
+  .app-shell__main:has(app-home) {
     padding: $header-height 0 0 0;
   }
 }

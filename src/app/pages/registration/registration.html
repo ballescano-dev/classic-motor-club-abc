@@ -1,76 +1,76 @@
-<section>
-  <h2>¡Inscribe tu vehículo para participar en la salida!</h2>
-  <p>Mira <a routerLink="/catalogo-vehiculos">aquí</a> todos los que ya se han apuntado.</p>
-  <form (ngSubmit)="submitForm($event)" (input)="markAsChanged()" (reset)="selectedFile.set(null); selectedFileName.set('');" action="" method="get">
-    <fieldset id="driver-info">
-      <legend>Datos del conductor</legend>
-      <div id="firstName-group" class="input-group">
-        <label for="firstName">Nombre</label>
-        <input type="text" name="firstName" id="firstName" required>
+<section class="registration">
+  <h2 class="registration__title">¡Inscribe tu vehículo para participar en la salida!</h2>
+  <p class="registration__intro">Mira <a routerLink="/catalogo-vehiculos">aquí</a> todos los que ya se han apuntado.</p>
+  <form class="registration__form" (ngSubmit)="submitForm($event)" (input)="markAsChanged()" (reset)="selectedFile.set(null); selectedFileName.set('');" action="" method="get">
+    <fieldset class="registration__section registration__section--driver">
+      <legend class="registration__legend">Datos del conductor</legend>
+      <div class="registration__field">
+        <label class="registration__label" for="firstName">Nombre</label>
+        <input class="registration__input" type="text" name="firstName" id="firstName" required>
       </div>
-      <div id="firstLastName-group" class="input-group">
-        <label for="firstLastName">Primer apellido</label>
-        <input type="text" name="firstLastName" id="firstLastName" required>
+      <div class="registration__field">
+        <label class="registration__label" for="firstLastName">Primer apellido</label>
+        <input class="registration__input" type="text" name="firstLastName" id="firstLastName" required>
       </div>
-      <div id="secondLastName-group" class="input-group">
-        <label for="secondLastName">Segundo apellido</label>
-        <input type="text" name="secondLastName" id="secondLastName">
+      <div class="registration__field">
+        <label class="registration__label" for="secondLastName">Segundo apellido</label>
+        <input class="registration__input" type="text" name="secondLastName" id="secondLastName">
       </div>
     </fieldset>
-    <fieldset id="vehicle-info">
-      <legend>Datos del vehículo</legend>
-      <div id="vehicleBrand-group" class="input-group">
-        <label for="vehicleBrand">Marca</label>
-        <input type="text" name="vehicleBrand" id="vehicleBrand" placeholder="{{vehicleExample()?.brand}}" required>
+    <fieldset class="registration__section registration__section--vehicle">
+      <legend class="registration__legend">Datos del vehículo</legend>
+      <div class="registration__field">
+        <label class="registration__label" for="vehicleBrand">Marca</label>
+        <input class="registration__input" type="text" name="vehicleBrand" id="vehicleBrand" placeholder="{{vehicleExample()?.brand}}" required>
       </div>
-      <div id="vehicleName-group" class="input-group">
-        <label for="vehicleName">Nombre</label>
-        <input type="text" name="vehicleName" id="vehicleName" placeholder="{{vehicleExample()?.name}}" required>
+      <div class="registration__field">
+        <label class="registration__label" for="vehicleName">Nombre</label>
+        <input class="registration__input" type="text" name="vehicleName" id="vehicleName" placeholder="{{vehicleExample()?.name}}" required>
       </div>
-      <div id="vehicleYear-group" class="input-group">
-        <label for="vehicleYear">Año de fabricación</label>
-        <div class="number-control">
-          <button type="button" (click)="removeNumber(vehicleYear)">-</button>
-          <input type="number" name="vehicleYear" id="vehicleYear" #vehicleYear placeholder="{{vehicleExample()?.year}}" min="1900" max="2000" required>
-          <button type="button" (click)="addNumber(vehicleYear)">+</button>
+      <div class="registration__field">
+        <label class="registration__label" for="vehicleYear">Año de fabricación</label>
+        <div class="registration__number-control">
+          <button class="registration__stepper" type="button" (click)="removeNumber(vehicleYear)">-</button>
+          <input class="registration__input" type="number" name="vehicleYear" id="vehicleYear" #vehicleYear placeholder="{{vehicleExample()?.year}}" min="1900" max="2000" required>
+          <button class="registration__stepper" type="button" (click)="addNumber(vehicleYear)">+</button>
         </div>
       </div>
-      <div id="vehicleCategory-group" class="input-group">
-        <label for="vehicleCategory">Categoría</label>
-        <select name="vehicleCategory" id="vehicleCategory" required>
-          <option value="" disabled selected>Elige una categoría</option>
+      <div class="registration__field">
+        <label class="registration__label" for="vehicleCategory">Categoría</label>
+        <select class="registration__input" name="vehicleCategory" id="vehicleCategory" required>
+          <option class="registration__option" value="" disabled selected>Elige una categoría</option>
           @for (category of list(); track $index) {
-            <option value="{{category}}">{{category}}</option>
+            <option class="registration__option" value="{{category}}">{{category}}</option>
           }
         </select>
       </div>
-      <div id="vehicleCc-group" class="input-group">
-        <label for="vehicleCc">Cilindrada (cc)</label>
-        <div class="number-control">
-          <button type="button" (click)="removeNumber(vehicleCc)">-</button>
-          <input type="number" name="vehicleCc" id="vehicleCc" #vehicleCc placeholder="{{vehicleExample()?.cc}}" min="1" required>
-          <button type="button" (click)="addNumber(vehicleCc)">+</button>
+      <div class="registration__field">
+        <label class="registration__label" for="vehicleCc">Cilindrada (cc)</label>
+        <div class="registration__number-control">
+          <button class="registration__stepper" type="button" (click)="removeNumber(vehicleCc)">-</button>
+          <input class="registration__input" type="number" name="vehicleCc" id="vehicleCc" #vehicleCc placeholder="{{vehicleExample()?.cc}}" min="1" required>
+          <button class="registration__stepper" type="button" (click)="addNumber(vehicleCc)">+</button>
         </div>
       </div>
-      <div id="vehicleCv-group" class="input-group">
-        <label for="vehicleCv">Potencia (cv)</label>
-        <div class="number-control">
-          <button type="button" (click)="removeNumber(vehicleCv)">-</button>
-          <input type="number" name="vehicleCv" id="vehicleCv" #vehicleCv placeholder="{{vehicleExample()?.cv}}" min="1" required>
-          <button type="button" (click)="addNumber(vehicleCv)">+</button>
+      <div class="registration__field">
+        <label class="registration__label" for="vehicleCv">Potencia (cv)</label>
+        <div class="registration__number-control">
+          <button class="registration__stepper" type="button" (click)="removeNumber(vehicleCv)">-</button>
+          <input class="registration__input" type="number" name="vehicleCv" id="vehicleCv" #vehicleCv placeholder="{{vehicleExample()?.cv}}" min="1" required>
+          <button class="registration__stepper" type="button" (click)="addNumber(vehicleCv)">+</button>
         </div>
       </div>
-      <div id="vehicleImage-group" class="input-group">
-        <label for="vehicleImage">Imagen</label>
-        <div id="drop-zone"
+      <div class="registration__field">
+        <label class="registration__label" for="vehicleImage">Imagen</label>
+        <div class="registration__drop-zone"
           (click)="vehicleImage.click()"
           (dragover)="onDragOver($event)"
           (dragleave)="onDragLeave($event)"
           (drop)="onDrop($event, vehicleImage)"
         >
-          <input type="file" name="vehicleImage" id="vehicleImage" #vehicleImage accept=".jpg,.webp,.png,.jpeg" (change)="onFileSelected($event)" hidden required>
+          <input class="registration__file-input" type="file" name="vehicleImage" id="vehicleImage" #vehicleImage accept=".jpg,.webp,.png,.jpeg" (change)="onFileSelected($event)" hidden required>
           @if (selectedFileName()) {
-            <p>{{selectedFileName()}}</p>
+            <p class="registration__file-name">{{selectedFileName()}}</p>
             <small>Haz clic o arrastra otra imagen para cambiarla</small>
           } @else {
             <p>Arrastra aquí la imagen o haz clic para seleccionar</p>
@@ -87,10 +87,10 @@
         </div>
       </div>
     </fieldset>
-    <p>Los campos marcados con * son obligatorios rellenarlos</p>
-    <div id="form-control-input">
-      <input type="submit" value="Inscribir">
-      <input type="reset" value="Borrar todo">
+    <p class="registration__required-note">Los campos marcados con * son obligatorios rellenarlos</p>
+    <div class="registration__actions">
+      <input class="registration__button registration__button--submit" type="submit" value="Inscribir">
+      <input class="registration__button registration__button--reset" type="reset" value="Borrar todo">
     </div>
   </form>
 </section>
