@@ -52,6 +52,9 @@ section > form > fieldset {
   border: 1px solid $outline-variant;
   border-radius: $radius-md;
   background-color: $surface-container;
+  display: flex;
+  flex-direction: column;
+  // gap: 2px;
 
   legend {
     text-transform: uppercase;
@@ -94,12 +97,19 @@ section > form div.input-group {
 
   input, > select, option {
     padding: 0.3rem;
-    font-family: $font-mono;
+    font-family: $font-ui;
   }
 
   option:checked {
     background-color: $on-primary-container;
     color: $surface;
+  }
+
+  div#drop-zone {
+    border: 1px solid $outline;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 10px;
   }
 }
 

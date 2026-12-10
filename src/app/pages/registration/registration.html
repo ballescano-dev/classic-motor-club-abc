@@ -1,7 +1,7 @@
 <section>
   <h2>¡Inscribe tu vehículo para participar en la salida!</h2>
   <p>Mira <a routerLink="/catalogo-vehiculos">aquí</a> todos los que ya se han apuntado.</p>
-  <form (ngSubmit)="submitForm($event)" (input)="markAsChanged()" action="" method="get">
+  <form (ngSubmit)="submitForm($event)" (input)="markAsChanged()" (reset)="selectedFile.set(null); selectedFileName.set('');" action="" method="get">
     <fieldset id="driver-info">
       <legend>Datos del conductor</legend>
       <div id="firstName-group" class="input-group">
@@ -60,7 +60,34 @@
           <button type="button" (click)="addNumber(vehicleCv)">+</button>
         </div>
       </div>
+      <div id="vehicleImage-group" class="input-group">
+        <label for="vehicleImage">Imagen</label>
+        <div id="drop-zone"
+          (click)="vehicleImage.click()"
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)"
+          (drop)="onDrop($event, vehicleImage)"
+        >
+          <input type="file" name="vehicleImage" id="vehicleImage" #vehicleImage accept=".jpg,.webp,.png,.jpeg" (change)="onFileSelected($event)" hidden required>
+          @if (selectedFileName()) {
+            <p>{{selectedFileName()}}</p>
+            <small>Haz clic o arrastra otra imagen para cambiarla</small>
+          } @else {
+            <p>Arrastra aquí la imagen o haz clic para seleccionar</p>
+            <small>Formatos permitidos:
+              @for (type of validTypes; track $index) {
+                @if ($index+1 < validTypes.length) {
+                  {{type.split('/')[1].toUpperCase()}},
+                } @else {
+                  {{type.split('/')[1].toUpperCase()}}
+                }
+              }
+            </small>
+          }
+        </div>
+      </div>
     </fieldset>
+    <p>Los campos marcados con * son obligatorios rellenarlos</p>
     <div id="form-control-input">
       <input type="submit" value="Inscribir">
       <input type="reset" value="Borrar todo">
