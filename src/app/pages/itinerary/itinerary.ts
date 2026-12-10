@@ -1,9 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { AfterViewInit, Component, DestroyRef, inject, OnDestroy, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import * as leaflet from 'leaflet';
-import 'leaflet-routing-machine';
-
+import type * as Leaflet from 'leaflet';
+import type {} from 'leaflet-routing-machine';
 
 export interface RouteStop {
   placeName:string;
@@ -22,7 +21,8 @@ export class Itinerary implements AfterViewInit, OnDestroy {
   private readonly http = inject(HttpClient);
   private readonly destroyRef = inject(DestroyRef);
 
-  private map!:leaflet.Map;
+  private map?:Leaflet.Map;
+  private destroyed = false;
   private readonly _routeStops = signal<RouteStop[]>([]);
   readonly routeStops = this._routeStops.asReadonly();
 
@@ -37,15 +37,19 @@ export class Itinerary implements AfterViewInit, OnDestroy {
           }
 
           this._routeStops.set(stops);
-          this.initMap(stops);
+          void this.initMap(stops).catch(error => console.error('Error al inicializar el mapa', error));
         },
         error: (error: unknown) => console.error('Error al cargar', error)
       });
   }
 
-  private initMap(stops:RouteStop[]):void {
-    // inicializar el mapa con setView([latitud, longitud], zoom)
-    this.map = leaflet.map('map').setView([37.84326706312547, -25.26735007034821], 10);
+  private async initMap(stops:RouteStop[]):Promise<void> {
+    const leafletModule = await import('leaflet');
+    const leaflet = leafletModule.default;
+    (window as Window & { L?: typeof leaflet }).L = leaflet;
+    await import('leaflet-routing-machine');
+
+    if (this.destroyed) return;
 
     leaflet.Icon.Default.mergeOptions({
       imagePath: '/',
@@ -54,10 +58,9 @@ export class Itinerary implements AfterViewInit, OnDestroy {
       shadowUrl: 'marker-shadow.png'
     });
 
-    // cargar OpenStreetMap
+    this.map = leaflet.map('map');
     leaflet.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '© OpenStreetMap contributors'}).addTo(this.map);
 
-    // calcular y dibujar la ruta
     leaflet.Routing.control({
       waypoints: stops.map(stop => leaflet.latLng(stop.lat, stop.lng)),
       show: false,
@@ -73,14 +76,24 @@ export class Itinerary implements AfterViewInit, OnDestroy {
       },
       showAlternatives: false
     }).addTo(this.map);
+
+    this.map.fitBounds(
+      leaflet.latLngBounds(stops.map(stop => leaflet.latLng(stop.lat, stop.lng))),
+      { padding: [20, 20], maxZoom: 10 }
+    );
+
+    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    if (this.destroyed || !this.map) return;
+    this.map.invalidateSize();
   }
 
   focusStop(stop:RouteStop):void {
     window.scrollTo({top: 0, behavior: 'smooth'});
-    this.map.flyTo([stop.lat, stop.lng], 14, { duration: 1 });
+    this.map?.flyTo([stop.lat, stop.lng], 14, { duration: 1 });
   }
 
   ngOnDestroy():void {
-    if (this.map) this.map.remove();
+    this.destroyed = true;
+    this.map?.remove();
   }
 }
