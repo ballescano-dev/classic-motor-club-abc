@@ -1,0 +1,27 @@
+@use '../../../variables' as *;
+
+:host {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+
+
+a {
+  text-decoration: none;
+  color: $on-tertiary;
+  padding: 1rem;
+  background-color: $on-secondary-container;
+  border-radius: $radius-full;
+  transition: 0.3s;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
