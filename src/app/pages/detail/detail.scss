@@ -25,7 +25,23 @@
   justify-content: space-between;
   margin-top: 2rem;
 
-  > .detail__button {
+  > .detail__nav-prev,
+  > .detail__nav-next {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  > .detail__nav-prev {
+    grid-column: 1/2;
+  }
+
+  > .detail__nav-next {
+    grid-column: -2/-1;
+    justify-content: flex-end;
+  }
+
+  .detail__button {
     cursor: pointer;
     padding: 0.6rem 1rem;
     border: 1px solid $primary;
@@ -34,14 +50,6 @@
     color: $on-primary;
     font-family: $font-ui;
     transition: 0.3s;
-
-    &--previous {
-      grid-column: 1/2;
-    }
-
-    &--next {
-      grid-column: -2/-1;
-    }
 
     &:hover {
       background-color: $primary-container;
@@ -170,11 +178,20 @@
     gap: 0.75rem;
     margin-top: 1.25rem;
 
-    > .detail__button {
+    > .detail__nav-prev {
+      grid-column: 1/2;
+      grid-row: 2;
+    }
+
+    > .detail__nav-next {
+      grid-column: 2/3;
+      grid-row: 2;
+    }
+
+    .detail__button {
       min-width: 0;
       min-height: 44px;
       padding: 0.65rem 0.5rem;
-      grid-row: 2;
     }
 
     > .detail__heading {

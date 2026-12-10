@@ -1,11 +1,34 @@
 <div class="detail">
   <a class="detail__back-link" routerLink="/catalogo-vehiculos">← Volver al catálogo</a>
   <aside class="detail__navigation">
-    <button class="detail__button detail__button--previous" type="button" (click)="previousVehicle()">Vehículo anterior</button>
+    <div class="detail__nav-prev">
+      <button
+        class="detail__button detail__button--previous"
+        type="button"
+        (click)="previousVehicle()"
+      >←</button>
+      @if (previousVehicleData(); as vehicle) {
+      <p class="detail__button-text">{{vehicle.brand}} {{vehicle.name}}</p>
+    } @else {
+      <p class="detail__button-text">Vehículo anterior</p>
+    }
+    </div>
+
     <h2 class="detail__heading">
       <span class="detail__id"># {{vehicle().id}}</span> {{vehicle().brand}} {{vehicle().name}}
     </h2>
-    <button class="detail__button detail__button--next" type="button" (click)="nextVehicle()">Siguiente vehículo</button>
+    <div class="detail__nav-next">
+      @if (nextVehicleData(); as vehicle) {
+        <p class="detail__button-text">{{vehicle.brand}} {{vehicle.name}}</p>
+      } @else {
+        <p class="detail__button-text">Siguiente vehículo</p>
+      }
+      <button
+        class="detail__button detail__button--next"
+        type="button"
+        (click)="nextVehicle()"
+      >→</button>
+    </div>
   </aside>
   <section class="detail__content">
     <img class="detail__image" src="{{vehicle().imageUrl}}" alt="Imagen {{vehicle().brand}} {{vehicle().name}}">

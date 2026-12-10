@@ -1,4 +1,4 @@
-import { Component, inject, input, InputSignal } from '@angular/core';
+import { Component, computed, inject, input, InputSignal } from '@angular/core';
 import { Vehicle, VehiclesService } from '../../services/vehicles-service';
 import { Router, RouterLink } from '@angular/router';
 
@@ -13,12 +13,14 @@ export class Detail {
   router = inject(Router);
 
   vehicle:InputSignal<Vehicle> = input.required<Vehicle>();
+  previousVehicleData = computed(() => this.service.getVehicleById(this.service.getPreviousId(this.vehicle().id)));
+  nextVehicleData = computed(() => this.service.getVehicleById(this.service.getNextId(this.vehicle().id)));
 
-  previousVehicle(id:number=this.vehicle().id) {
-    this.router.navigate(['catalogo-vehiculos', this.service.getPreviousId(id)]);
+  previousVehicle(currentVehicleId:number=this.vehicle().id) {
+    this.router.navigate(['catalogo-vehiculos', this.service.getPreviousId(currentVehicleId)]);
   }
 
-  nextVehicle(id:number=this.vehicle().id) {
-    this.router.navigate(['catalogo-vehiculos', this.service.getNextId(id)]);
+  nextVehicle(currentVehicleId:number=this.vehicle().id) {
+    this.router.navigate(['catalogo-vehiculos', this.service.getNextId(currentVehicleId)]);
   }
 }
