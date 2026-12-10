@@ -21,12 +21,4 @@ export class Detail {
   nextVehicle(id:number=this.vehicle().id) {
     this.router.navigate(['catalogo-vehiculos', this.service.getNextId(id)]);
   }
-
-  goToMyAccount() {
-    this.router.navigateByUrl('mi-cuenta');
-  }
-
-  goToMyVehicle() {
-
-  }
 }
