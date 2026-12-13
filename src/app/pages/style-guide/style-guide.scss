@@ -1,0 +1,260 @@
+@use './../../../variables' as *;
+
+:host {
+  display: block;
+}
+
+.style-guide {
+  display: grid;
+  width: min(100%, $grid-max-width);
+  gap: 1.5rem;
+  margin: 0 auto;
+  padding: 1.5rem 0;
+}
+
+.style-guide__section {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid $outline-variant;
+  border-radius: $radius-xl;
+  background-color: $surface-lowest;
+  box-shadow: 0 12px 32px rgba($shadow, 0.05);
+}
+
+.style-guide__section > h2 {
+  color: $primary;
+  font-size: 1.5rem;
+}
+
+.style-guide__palette {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.style-guide__color-box {
+  width: 100%;
+  min-height: 6rem;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.75rem;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-md;
+}
+
+.style-guide__color-box > p {
+  font-family: $font-mono;
+  font-size: 0.8rem;
+}
+
+.style-guide__type-list {
+  display: grid;
+}
+
+.style-guide__type-row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 0.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid $outline-variant;
+}
+
+.style-guide__type-meta {
+  color: $on-surface-variant;
+  font-size: 0.85rem;
+}
+
+.style-guide__type-meta > code {
+  color: $secondary;
+  font-family: $font-mono;
+}
+
+.style-guide__type-display,
+.style-guide__type-body,
+.style-guide__type-mono {
+  color: $on-surface;
+}
+
+.style-guide__type-display {
+  color: $primary;
+  font-family: $font-editorial;
+  font-size: 1.75rem;
+}
+
+.style-guide__type-body {
+  font-family: $font-ui;
+  font-size: 1rem;
+}
+
+.style-guide__type-mono {
+  font-family: $font-mono;
+  font-size: 0.95rem;
+}
+
+.style-guide__button-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.style-guide__button {
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid transparent;
+  border-radius: $radius-md;
+  font-family: $font-ui;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color $motion-state-duration $motion-state-timing;
+}
+
+.style-guide__button:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 3px;
+}
+
+.style-guide__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.style-guide__button--primary {
+  border-color: $primary;
+  background-color: $primary;
+  color: $on-primary;
+}
+
+.style-guide__button--primary:hover:not(:disabled) {
+  background-color: $primary-container;
+}
+
+.style-guide__button--secondary {
+  background-color: $on-secondary-container;
+  color: $on-primary;
+}
+
+.style-guide__button--secondary:hover:not(:disabled) {
+  filter: brightness(0.9);
+}
+
+.style-guide__button--outline {
+  border-color: $outline-variant;
+  background-color: $surface-lowest;
+  color: $primary;
+}
+
+.style-guide__button--outline:hover:not(:disabled) {
+  border-color: $primary;
+  background-color: $surface-low;
+}
+
+.style-guide__button--tertiary {
+  background-color: $tertiary;
+  color: $on-tertiary;
+}
+
+.style-guide__button--tertiary:hover:not(:disabled) {
+  background-color: $tertiary-container;
+}
+
+.style-guide__component-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.style-guide__component {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-lg;
+  background-color: $surface;
+}
+
+.style-guide__component > h3 {
+  color: $primary;
+  font-size: 1.15rem;
+}
+
+.style-guide__chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.style-guide__chip {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-full;
+  background-color: $surface-container;
+  color: $on-surface;
+  font-size: 0.85rem;
+}
+
+.style-guide__chip--active {
+  border-color: $primary;
+  background-color: $primary;
+  color: $on-primary;
+}
+
+.style-guide__field {
+  display: grid;
+  width: 100%;
+  gap: 0.4rem;
+  color: $on-surface;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.style-guide__field > input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid $outline-variant;
+  border-radius: $radius-md;
+  background-color: $surface-lowest;
+  color: $on-surface;
+  font-family: $font-ui;
+  font-size: 0.95rem;
+}
+
+.style-guide__field > input:focus-visible {
+  outline: 2px solid rgba($primary, 0.25);
+  border-color: $primary;
+}
+
+.style-guide__field > .style-guide__input--error {
+  border-color: $error;
+}
+
+.style-guide__field > small {
+  color: $error;
+  font-weight: 400;
+}
+
+@media (max-width: 768px) {
+  .style-guide__palette {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .style-guide__palette,
+  .style-guide__component-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .style-guide__type-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+}

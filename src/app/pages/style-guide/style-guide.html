@@ -1,1 +1,72 @@
-<p class="style-guide__message">style-guide works!</p>
+<section class="style-guide">
+  <section class="style-guide__section">
+    <h2>Paleta cromática</h2>
+    <section class="style-guide__palette">
+      @for (color of colors; track $index) {
+        <div class="style-guide__color-box" style="background-color: {{color.value}};">
+          <p style="color: {{color.colorText}};">{{color.value}}</p>
+        </div>
+      }
+    </section>
+  </section>
+
+  <section class="style-guide__section">
+    <h2>Tipografía</h2>
+    <div class="style-guide__type-list">
+      <div class="style-guide__type-row">
+        <div class="style-guide__type-meta">
+          <code>Títulos y subtítulos</code>
+        </div>
+        <p class="style-guide__type-display">Gelasio</p>
+      </div>
+      <div class="style-guide__type-row">
+        <div class="style-guide__type-meta">
+          <code>Texto e interfaz</code>
+        </div>
+        <p class="style-guide__type-body">Commissioner</p>
+      </div>
+      <div class="style-guide__type-row">
+        <div class="style-guide__type-meta">
+          <code>Datos técnicos</code>
+        </div>
+        <p class="style-guide__type-mono">Red Hat Mono</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="style-guide__section">
+    <h2>Botones y estados</h2>
+    <div class="style-guide__button-list">
+      <button class="style-guide__button style-guide__button--primary" type="button">Ver participantes</button>
+      <button class="style-guide__button style-guide__button--secondary" type="button">Inscribir vehículo</button>
+      <button class="style-guide__button style-guide__button--outline" type="button">Ver recorrido</button>
+      <button class="style-guide__button style-guide__button--tertiary" type="button">Edición especial</button>
+    </div>
+  </section>
+
+  <section class="style-guide__section">
+    <h2>Interacción con la interfaz</h2>
+    <div class="style-guide__component-grid">
+      <article class="style-guide__component">
+        <h3>Filtros</h3>
+        <div class="style-guide__chip-list">
+          <span class="style-guide__chip style-guide__chip--active">Seleccionado</span>
+          <span class="style-guide__chip">No seleccionado</span>
+        </div>
+      </article>
+
+      <article class="style-guide__component">
+        <h3>Campos de formulario</h3>
+        <label class="style-guide__field">
+          <span>Marca del vehículo</span>
+          <input type="text" value="Ford" aria-label="Ejemplo de campo de texto">
+        </label>
+        <label class="style-guide__field">
+          <span>Año de fabricación · error</span>
+          <input class="style-guide__input--error" type="text" value="1890" aria-invalid="true" aria-label="Ejemplo de campo con error">
+          <small>Introduce un año válido para el vehículo.</small>
+        </label>
+      </article>
+    </div>
+  </section>
+</section>
