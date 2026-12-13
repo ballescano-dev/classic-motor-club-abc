@@ -32,48 +32,46 @@
   </aside>
   <section class="detail__content">
     <img class="detail__image" src="{{vehicle().imageUrl}}" alt="Imagen {{vehicle().brand}} {{vehicle().name}}">
-    <section class="detail__info">
-      <h3 class="detail__info-heading">Información detallada del vehículo</h3>
-      <div class="detail__data">
-        <p class="detail__data-title">Conductor</p>
-        <p class="detail__data-value">{{vehicle().driver.name}} {{vehicle().driver.firstLastName}} {{vehicle().driver.secondLastName}}</p>
-      </div>
-      <div class="detail__data">
-        <p class="detail__data-title">Año</p>
-        <p class="detail__data-value">{{vehicle().year}}</p>
-      </div>
-      <div class="detail__data">
-        <p class="detail__data-title">Categoría</p>
-        <p class="detail__data-value">{{vehicle().category}}</p>
-      </div>
-      <div class="detail__data">
-        <p class="detail__data-title">Potencia</p>
-        <p class="detail__data-value">{{vehicle().cv}} CV</p>
-      </div>
-      <div class="detail__data">
-        <p class="detail__data-title">Cilindrada</p>
-        <p class="detail__data-value">{{vehicle().cc}} cc</p>
-      </div>
+    <table class="detail__info">
+      <caption class="detail__info-caption">Información detallada del vehículo</caption>
+      <thead class="detail__info-heading">
+        <tr>
+          <th class="detail__info-cell">Conductor</th>
+          <th class="detail__info-cell">Año</th>
+          <th class="detail__info-cell">Categoría</th>
+          <th class="detail__info-cell">Potencia</th>
+          <th class="detail__info-cell">Cilindrada</th>
+        </tr>
+      </thead>
+      <tbody class="detail__info-body">
+        <tr>
+          <td class="detail__info-cell">{{vehicle().driver.name}} {{vehicle().driver.firstLastName}} {{vehicle().driver.secondLastName}}</td>
+          <td class="detail__info-cell">{{vehicle().year}}</td>
+          <td class="detail__info-cell">{{vehicle().category}}</td>
+          <td class="detail__info-cell">{{vehicle().cv}} CV</td>
+          <td class="detail__info-cell">{{vehicle().cc}} cc</td>
+        </tr>
+      </tbody>
+    </table>
+    <section class="detail__history">
+      <details>
+        <summary class="detail__history-summary">Historial</summary>
+        @if (vehicle().history?.length) {
+          <ol class="detail__history-list">
+            @for (event of vehicle().history; track event.year + event.title) {
+              <li class="detail__history-item">
+                <time class="detail__history-year">{{event.year}}</time>
+                <div class="detail__history-content">
+                  <h4>{{event.title}}</h4>
+                  <p>{{event.description}}</p>
+                </div>
+              </li>
+            }
+          </ol>
+        } @else {
+          <p>No hay un historial registrado para este vehículo.</p>
+        }
+      </details>
     </section>
-  </section>
-  <section class="detail__history">
-    <details>
-      <summary class="detail__history-summary">Historial del vehículo</summary>
-      @if (vehicle().history?.length) {
-        <ol class="detail__history-list">
-          @for (event of vehicle().history; track event.year + event.title) {
-            <li class="detail__history-item">
-              <time class="detail__history-year">{{event.year}}</time>
-              <div class="detail__history-content">
-                <h4>{{event.title}}</h4>
-                <p>{{event.description}}</p>
-              </div>
-            </li>
-          }
-        </ol>
-      } @else {
-        <p>No hay un historial registrado para este vehículo.</p>
-      }
-    </details>
   </section>
 </div>
