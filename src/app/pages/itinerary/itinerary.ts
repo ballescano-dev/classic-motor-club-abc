@@ -22,6 +22,7 @@ export class Itinerary implements AfterViewInit, OnDestroy {
   private readonly destroyRef = inject(DestroyRef);
 
   private map?:Leaflet.Map;
+  private initialBounds?:Leaflet.LatLngBounds;
   private destroyed = false;
   private readonly _routeStops = signal<RouteStop[]>([]);
   readonly routeStops = this._routeStops.asReadonly();
@@ -77,10 +78,8 @@ export class Itinerary implements AfterViewInit, OnDestroy {
       showAlternatives: false
     }).addTo(this.map);
 
-    this.map.fitBounds(
-      leaflet.latLngBounds(stops.map(stop => leaflet.latLng(stop.lat, stop.lng))),
-      { padding: [20, 20], maxZoom: 10 }
-    );
+    this.initialBounds = leaflet.latLngBounds(stops.map(stop => leaflet.latLng(stop.lat, stop.lng)));
+    this.centerMap();
 
     await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
     if (this.destroyed || !this.map) return;
@@ -90,6 +89,11 @@ export class Itinerary implements AfterViewInit, OnDestroy {
   focusStop(stop:RouteStop):void {
     window.scrollTo({top: 0, behavior: 'smooth'});
     this.map?.flyTo([stop.lat, stop.lng], 14, { duration: 1 });
+  }
+
+  centerMap():void {
+    if (!this.map || !this.initialBounds) return;
+    this.map.fitBounds(this.initialBounds, { padding: [20, 20], maxZoom: 10 });
   }
 
   ngOnDestroy():void {

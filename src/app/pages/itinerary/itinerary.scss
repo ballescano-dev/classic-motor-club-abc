@@ -7,6 +7,28 @@
   border-radius: 20px;
 }
 
+.itinerary__center-button {
+  display: block;
+  margin-left: auto;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: $radius-md;
+  background-color: $primary;
+  color: $on-primary;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.3s;
+
+  &:hover {
+    background-color: $primary-container;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 3px;
+  }
+}
+
 .leaflet-routing-container {
   display: none;
 }
