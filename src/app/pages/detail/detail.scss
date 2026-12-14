@@ -204,25 +204,29 @@
 
   .detail__content {
     grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 1fr);
     gap: 1.25rem;
 
     > .detail__image {
       grid-column: 1 / -1;
+      grid-row: 1/2;
       width: min(100%, 520px);
       justify-self: center;
     }
 
     > .detail__info {
       grid-column: 1 / -1;
+      grid-row: 2/3;
+    }
+
+    .detail__history {
+      grid-column: 1 / -1;
+      grid-row: 3/4
     }
   }
 }
 
 @media (max-width: 375px) {
-  .detail__info {
-    grid-template-columns: 1fr;
-  }
-
   .detail__history-list > .detail__history-item {
     grid-template-columns: 3.5rem minmax(0, 1fr);
     gap: 0.75rem;
