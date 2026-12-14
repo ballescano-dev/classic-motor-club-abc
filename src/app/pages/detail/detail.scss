@@ -154,7 +154,8 @@
       padding: 1rem;
       border-left: 4px solid $tertiary;
       border-radius: $radius-md;
-      background-color: $surface-lowest;
+      background-color: $outline;
+      color: white;
 
       > .detail__history-year {
         font-family: $font-mono;
